@@ -109,7 +109,19 @@ public class LibrarySystem {
     public ArrayList<String> getAvailableOperations() {
         ArrayList<String> operations = new ArrayList <String>();
 
-        operations.add("tempOperation");
+        //If the current user is a Borrower then add borrower operations
+        if (currentUser instanceof Borrower) {
+            operations.add("Borrow Book");
+            operations.add("Return Book");
+            operations.add("Log Out");
+        }
+
+        //If the current user is a Librarian then add librarian operations
+        else if (currentUser instanceof Librarian) {
+            operations.add("Add Book");
+            operations.add("Remove Book");
+            operations.add("Log Out");
+        }
 
         return operations;
     }

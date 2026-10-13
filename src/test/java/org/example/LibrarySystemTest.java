@@ -268,8 +268,8 @@ public class LibrarySystemTest {
         //Confirm borrower received correct operations
         assertEquals(3, operations.size()); //Will fail as there is only 1 operation
         assertEquals("Borrow Book", operations.get(0)); //Will fail as we have a temporary operation
-        assertEquals("Return Book", operations.get(1)); //Will fail as we don't have any operation in index 2
-        assertEquals("Log Out", operations.get(3)); //Will fail as we don't have any operations in index 3
+        assertEquals("Return Book", operations.get(1)); //Will fail as we don't have any operation in index 1
+        assertEquals("Log Out", operations.get(2)); //Will fail as we don't have any operations in index 2
     }
 
     //RESP_05_test_2() - If user Librarian -> Provide librarian operations
@@ -285,8 +285,8 @@ public class LibrarySystemTest {
         //Confirm librarian received correct operations
         assertEquals(3, operations.size()); //Will fail as there is only 1 operation
         assertEquals("Add Book", operations.get(0)); //Will fail as we have a temporary operation
-        assertEquals("Remove Book", operations.get(1)); //Will fail as we don't have any operation in index 2
-        assertEquals("Log Out", operations.get(3)); //Will fail as we don't have any operations in index 3
+        assertEquals("Remove Book", operations.get(1)); //Will fail as we don't have any operation in index 1
+        assertEquals("Log Out", operations.get(2)); //Will fail as we don't have any operations in index 2
     }
 
     //RESP_05_test_3() - If no user logged in -> No operations provided
