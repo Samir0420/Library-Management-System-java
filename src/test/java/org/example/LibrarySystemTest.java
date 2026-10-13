@@ -147,4 +147,56 @@ public class LibrarySystemTest {
         }
     }
 
+    //RESP_03_test_1() - Authenticate username and password for a valid borrower
+    @Test
+    void RESP_03_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        User validUser = librarySystem.authenticateUser("borrower1","pass1"); //Will fail as method returns null
+
+        //Confirm if the user was authenticated with the username and password provided
+        assertNotNull(validUser);
+
+        //As we can have a librarian and borrower let us check if validUser is a borrower (Give borrower permissions if true)
+        assertEquals(true, validUser instanceof Borrower);
+    }
+
+    //RESP_03_test_2() - Authenticate username and password for a valid librarian
+    @Test
+    void RESP_03_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        User validUser = librarySystem.authenticateUser("librarian1","pass1"); //Will fail as method returns null
+
+        //Confirm if the user was authenticated with the username and password provided
+        assertNotNull(validUser);
+
+        //As we can have a librarian and borrower let us check if validUser is a librarian (Give librarian permissions if true)
+        assertEquals(true, validUser instanceof Librarian);
+    }
+
+    //RESP_03_test_3() - If invalid username -> Reject!
+    @Test
+    void RESP_03_test_3() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Call the authenticateUser method with username and passwords passed in
+        User validUser = librarySystem.authenticateUser("blahblah", "sam.123");
+
+        //Check if username is null (Will fail as method returns null)
+        assertNotNull(validUser);
+    }
+
+    //RESP_03_test_4() - If valid username BUT incorrect password -> Reject!
+    @Test
+    void RESP_03_test_4() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Call the authenticateUser method with username and passwords passed in
+        User validUser = librarySystem.authenticateUser("Samir", "blahblah");
+
+        //Check if password is null (Will fail as method returns null)
+        assertNotNull(validUser);
+    }
+
 }

@@ -67,5 +67,10 @@ public class LibrarySystem {
         return librarians;
     }
 
+    //Create an authenticateUser function that will authenticate a user when passed in a username and password
+    public User authenticateUser(String username, String password) {
+        return null;
+    }
+
 
 }
