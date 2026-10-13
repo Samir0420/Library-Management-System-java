@@ -106,5 +106,13 @@ public class LibrarySystem {
         return currentUser;
     }
 
+    public ArrayList<String> getAvailableOperations() {
+        ArrayList<String> operations = new ArrayList <String>();
+
+        operations.add("tempOperation");
+
+        return operations;
+    }
+
 
 }

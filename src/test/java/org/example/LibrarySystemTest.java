@@ -1,5 +1,7 @@
 package org.example;
 
+import java.util.ArrayList;
+
 //Import the @Test annotation from JUnit to indicate when method is a test
 import org.junit.jupiter.api.Test;
 
@@ -251,6 +253,51 @@ public class LibrarySystemTest {
 
         //Check if user is null (null means user is incorrect)
         assertNull(currentUser);
+    }
+
+    //RESP_05_test_1() - If user Borrower -> Provide borrower operations
+    @Test
+    void RESP_05_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Pass in valid borrower credentials
+        librarySystem.login("Samir", "sam.123");
+
+        ArrayList<String> operations = librarySystem.getAvailableOperations();
+
+        //Confirm borrower received correct operations
+        assertEquals(3, operations.size()); //Will fail as there is only 1 operation
+        assertEquals("Borrow Book", operations.get(0)); //Will fail as we have a temporary operation
+        assertEquals("Return Book", operations.get(1)); //Will fail as we don't have any operation in index 2
+        assertEquals("Log Out", operations.get(3)); //Will fail as we don't have any operations in index 3
+    }
+
+    //RESP_05_test_2() - If user Librarian -> Provide librarian operations
+    @Test
+    void RESP_05_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Pass in valid librarian credebtials
+        librarySystem.login("Ruth", "keep!quiet");
+
+        ArrayList<String> operations = librarySystem.getAvailableOperations();
+
+        //Confirm librarian received correct operations
+        assertEquals(3, operations.size()); //Will fail as there is only 1 operation
+        assertEquals("Add Book", operations.get(0)); //Will fail as we have a temporary operation
+        assertEquals("Remove Book", operations.get(1)); //Will fail as we don't have any operation in index 2
+        assertEquals("Log Out", operations.get(3)); //Will fail as we don't have any operations in index 3
+    }
+
+    //RESP_05_test_3() - If no user logged in -> No operations provided
+    @Test
+    void RESP_05_test_3() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        ArrayList<String> operations = librarySystem.getAvailableOperations();
+
+        //No user is logged in, so no role operations should be available
+        assertEquals(0, operations.size()); //Will fail as we have a test operation so size=1
     }
 
 }
