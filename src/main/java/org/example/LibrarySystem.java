@@ -7,6 +7,7 @@ public class LibrarySystem {
     private ArrayList<BookTitle> bookTitles;
     private ArrayList<Borrower> borrowers;
     private ArrayList<Librarian> librarians;
+    private User currentUser;
 
     public LibrarySystem() {
         //Create new array with all book titles (Initialize 20 unique books at the start)
@@ -52,21 +53,6 @@ public class LibrarySystem {
         bookTitles.add(new BookTitle("The Brothers Karamazov", "Fyodor Dostoevsky", 20));
     }
 
-    //Create a getter to return the list of all book titles in collection
-    public ArrayList<BookTitle> getBookTitles(){
-        return bookTitles;
-    }
-
-    //Create a getter to get all people that have borrowed a book (They will be added to the Borrower list)
-    public ArrayList<Borrower> getBorrowers() {
-        return borrowers;
-    }
-
-    //Create a getter to get all people who are librarians (Can have more than 1 librarian)
-    public ArrayList<Librarian> getLibrarians() {
-        return librarians;
-    }
-
     //Create an authenticateUser function that will authenticate a user when passed in a username and password
     public User authenticateUser(String username, String password) {
         //Go through every borrower account
@@ -86,6 +72,31 @@ public class LibrarySystem {
 
         //Else no username and password found so return null
         return null;
+    }
+
+    //Create a function that will log in the user to new session as currentUser
+    public void login(String username, String password) {
+
+    }
+
+    //Create a getter to return the list of all book titles in collection
+    public ArrayList<BookTitle> getBookTitles(){
+        return bookTitles;
+    }
+
+    //Create a getter to get all people that have borrowed a book (They will be added to the Borrower list)
+    public ArrayList<Borrower> getBorrowers() {
+        return borrowers;
+    }
+
+    //Create a getter to get all people who are librarians (Can have more than 1 librarian)
+    public ArrayList<Librarian> getLibrarians() {
+        return librarians;
+    }
+
+    //Create a getter to get the current user in the login session
+    public User getCurrentUser() {
+        return new Borrower("dummyUser", "dummyPass");
     }
 
 

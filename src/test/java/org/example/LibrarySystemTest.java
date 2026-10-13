@@ -203,4 +203,54 @@ public class LibrarySystemTest {
         assertNull(validUser);
     }
 
+    //RESP_04_test_1() - Valid borrower becomes the currentUser for session
+    @Test
+    void RESP_04_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //log in using valid borrower credentials
+        librarySystem.login("Samir", "sam.123");
+
+        User currentUser = librarySystem.getCurrentUser();
+
+        //Confirm that currentUser is same as user passed (will fail as getter returns null)
+        assertNotNull(currentUser);
+
+        //Confirm that the current user is the correct borrower
+        assertEquals("Samir", currentUser.getUsername());
+
+    }
+
+    //RESP_04_test_2() - Valid librarian becomes currentUser for the session
+    @Test
+    void RESP_04_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //log in using valid borrower credentials
+        librarySystem.login("Ruth", "keep!quiet");
+
+        User currentUser = librarySystem.getCurrentUser();
+
+        //Confirm that currentUser is same as user passed (will fail as getter returns null)
+        assertNotNull(currentUser);
+
+        //Confirm that the current user is the correct borrower
+        assertEquals("Ruth", currentUser.getUsername());
+
+    }
+
+    //RESP_04_test_3() - Invalid credentials will not be set to current user session
+    @Test
+    void RESP_04_test_3() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Provide credentials to log into the system
+        librarySystem.login("blah", "blahblah");
+
+        User currentUser = librarySystem.getCurrentUser();
+
+        //Check if user is null (will fail as we gave dummy info for currentUser)
+        assertNull(currentUser);
+    }
+
 }
