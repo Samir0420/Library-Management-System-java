@@ -86,4 +86,65 @@ public class LibrarySystemTest {
             }
         }
     }
+
+    //RESP_02_test_1() - System initializes with 5 borrower accounts
+    @Test
+    void RESP_02_test_1() {
+        //Create a new library
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Store how many borrowers exist
+        int borrowerCount = librarySystem.getBorrowers().size();
+
+        //Confirm there are 5 borrower accounts (Will fail as no borrowers initialized)
+        assertEquals(5, borrowerCount);
+    }
+
+    //RESP_02_test_2() - System initializes with 2 librarian accounts
+    @Test
+    void RESP_02_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Store the number of librarians
+        int librarianCount = librarySystem.getLibrarians().size();
+
+        //Confirm there are 2 librarians (Will fail as no librarians initialized)
+        assertEquals(2, librarianCount);
+
+    }
+
+    //RESP_02_test_3() - Confirm if borrower account has a username and password
+    @Test
+    void RESP_02_test_3() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Make sure the 5 borrower accounts were initialized (Used to make tests fail)
+        assertEquals(5, librarySystem.getBorrowers().size());
+
+        //Go through each borrower in the system
+        for (Borrower borrower : librarySystem.getBorrowers()) {
+
+            //Check if username and password not null (Will fail as we have set to null for the tests)
+            assertNotNull(borrower.getUsername());
+            assertNotNull(borrower.getPassword());
+        }
+    }
+
+    //RESP_02_test_4() - Confirm librarian account has a username and password
+    @Test
+    void RESP_02_test_4() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Make sure the 2 librarian accounts were initialized (Used to make tests fail)
+        assertEquals(5, librarySystem.getLibrarians().size());
+
+        //Go through each borrower in the system
+        for (Librarian librarian : librarySystem.getLibrarians()) {
+
+            //Check if username and password not null (Will fail as we have set to null for the tests)
+            assertNotNull(librarian.getUsername());
+            assertNotNull(librarian.getPassword());
+        }
+    }
+
 }

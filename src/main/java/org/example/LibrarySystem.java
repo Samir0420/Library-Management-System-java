@@ -34,7 +34,20 @@ public class LibrarySystem {
         bookTitles.add(new BookTitle("The Brothers Karamazov", "Fyodor Dostoevsky", 20));
     }
 
+    //Create a getter to return the list of all book titles in collection
     public ArrayList<BookTitle> getBookTitles(){
         return bookTitles;
     }
+
+    //Create a getter to get all people that have borrowed a book (They will be added to the Borrower list)
+    public ArrayList<Borrower> getBorrowers() {
+        return new ArrayList<Borrower>();
+    }
+
+    //Create a getter to get all people who are librarians (Can have more than 1 librarian)
+    public ArrayList<Librarian> getLibrarians() {
+        return new ArrayList<Librarian>();
+    }
+
+
 }
