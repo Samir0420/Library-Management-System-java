@@ -152,7 +152,8 @@ public class LibrarySystemTest {
     void RESP_03_test_1() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        User validUser = librarySystem.authenticateUser("borrower1","pass1"); //Will fail as method returns null
+        //Use initialized borrower username and password
+        User validUser = librarySystem.authenticateUser("Samir","sam.123");
 
         //Confirm if the user was authenticated with the username and password provided
         assertNotNull(validUser);
@@ -166,7 +167,8 @@ public class LibrarySystemTest {
     void RESP_03_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        User validUser = librarySystem.authenticateUser("librarian1","pass1"); //Will fail as method returns null
+        //Use initialized librarian username and password
+        User validUser = librarySystem.authenticateUser("Ruth","keep!quiet");
 
         //Confirm if the user was authenticated with the username and password provided
         assertNotNull(validUser);
@@ -181,10 +183,11 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Call the authenticateUser method with username and passwords passed in
+        //Username is incorrect, password is correct
         User validUser = librarySystem.authenticateUser("blahblah", "sam.123");
 
-        //Check if username is null (Will fail as method returns null)
-        assertNotNull(validUser);
+        //Check if username is null (if authenticateUser returns null means the input did not match with what is stored)
+        assertNull(validUser);
     }
 
     //RESP_03_test_4() - If valid username BUT incorrect password -> Reject!
@@ -193,10 +196,11 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Call the authenticateUser method with username and passwords passed in
+        //Username is correct and password is incorrect
         User validUser = librarySystem.authenticateUser("Samir", "blahblah");
 
-        //Check if password is null (Will fail as method returns null)
-        assertNotNull(validUser);
+        //Check if password is null (if authenticateUser returns null means the input did not match with what is stored)
+        assertNull(validUser);
     }
 
 }

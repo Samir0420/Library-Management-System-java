@@ -69,6 +69,22 @@ public class LibrarySystem {
 
     //Create an authenticateUser function that will authenticate a user when passed in a username and password
     public User authenticateUser(String username, String password) {
+        //Go through every borrower account
+        for (Borrower borrower : borrowers) {
+            //Make sure username and password passed in equal the same when using getter functions
+            if (borrower.getUsername().equals(username) && borrower.getPassword().equals(password)) {
+                return borrower;
+            }
+        }
+        //Go through every librarian account
+        for (Librarian librarian : librarians) {
+            //Make sure username and password passed in equal the same when using getter functions
+            if (librarian.getUsername().equals(username) && librarian.getPassword().equals(password)) {
+                return librarian;
+            }
+        }
+
+        //Else no username and password found so return null
         return null;
     }
 
