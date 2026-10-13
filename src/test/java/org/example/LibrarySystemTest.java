@@ -19,7 +19,7 @@ public class LibrarySystemTest {
         //The system should have 20 book titles at the start
         int numberOfBookTitles = librarySystem.getBookTitles().size();
 
-        //Confirm if there are 20 books (Will fail)
+        //Confirm if there are 20 books
         assertEquals(20, numberOfBookTitles);
     }
 
@@ -29,7 +29,7 @@ public class LibrarySystemTest {
         //Create new library system with 20 initialized starting books
         LibrarySystem librarySystem = new LibrarySystem();
 
-        //Make sure the starting collection was initialized (Will fail)
+        //Make sure the starting collection was initialized
         assertEquals(20, librarySystem.getBookTitles().size());
 
         //Every starting book title should have exactly one copy
@@ -47,7 +47,7 @@ public class LibrarySystemTest {
         //Create new library system with 20 initialized starting books
         LibrarySystem librarySystem = new LibrarySystem();
 
-        //Make sure the starting collection was initialized (Will fail)
+        //Make sure the starting collection was initialized
         assertEquals(20, librarySystem.getBookTitles().size());
 
         //Every starting book copy should have status AVAILABLE
@@ -65,7 +65,7 @@ public class LibrarySystemTest {
         //Create new library system with 20 initialized starting books
         LibrarySystem librarySystem = new LibrarySystem();
 
-        //Make sure the starting collection was initialized (Will fail)
+        //Make sure the starting collection was initialized
         assertEquals(20, librarySystem.getBookTitles().size());
 
         //Check every pair of book copies to make sure no two copies have the same copy number
@@ -96,7 +96,7 @@ public class LibrarySystemTest {
         //Store how many borrowers exist
         int borrowerCount = librarySystem.getBorrowers().size();
 
-        //Confirm there are 5 borrower accounts (Will fail as no borrowers initialized)
+        //Confirm there are 5 borrower accounts
         assertEquals(5, borrowerCount);
     }
 
@@ -108,7 +108,7 @@ public class LibrarySystemTest {
         //Store the number of librarians
         int librarianCount = librarySystem.getLibrarians().size();
 
-        //Confirm there are 2 librarians (Will fail as no librarians initialized)
+        //Confirm there are 2 librarians
         assertEquals(2, librarianCount);
 
     }
@@ -118,13 +118,13 @@ public class LibrarySystemTest {
     void RESP_02_test_3() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        //Make sure the 5 borrower accounts were initialized (Used to make tests fail)
+        //Make sure the 5 borrower accounts were initialized
         assertEquals(5, librarySystem.getBorrowers().size());
 
         //Go through each borrower in the system
         for (Borrower borrower : librarySystem.getBorrowers()) {
 
-            //Check if username and password not null (Will fail as we have set to null for the tests)
+            //Check if username and password not null
             assertNotNull(borrower.getUsername());
             assertNotNull(borrower.getPassword());
         }
@@ -135,13 +135,13 @@ public class LibrarySystemTest {
     void RESP_02_test_4() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        //Make sure the 2 librarian accounts were initialized (Used to make tests fail)
-        assertEquals(5, librarySystem.getLibrarians().size());
+        //Make sure the 2 librarian accounts were initialized
+        assertEquals(2, librarySystem.getLibrarians().size());
 
         //Go through each borrower in the system
         for (Librarian librarian : librarySystem.getLibrarians()) {
 
-            //Check if username and password not null (Will fail as we have set to null for the tests)
+            //Check if username and password not null
             assertNotNull(librarian.getUsername());
             assertNotNull(librarian.getPassword());
         }

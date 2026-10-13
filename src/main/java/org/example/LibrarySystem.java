@@ -5,10 +5,28 @@ import java.util.ArrayList;
 public class LibrarySystem {
 
     private ArrayList<BookTitle> bookTitles;
+    private ArrayList<Borrower> borrowers;
+    private ArrayList<Librarian> librarians;
 
     public LibrarySystem() {
         //Create new array with all book titles (Initialize 20 unique books at the start)
         bookTitles = new ArrayList<BookTitle>();
+
+        //Create new array to keep track of all librarians and borrowers
+        borrowers = new ArrayList<Borrower>();
+        librarians = new ArrayList<Librarian>();
+
+        //Initialize 5 borrowers and give them a unique name and password
+        borrowers.add(new Borrower("Samir", "sam.123"));
+        borrowers.add(new Borrower("Ben", "booklover23"));
+        borrowers.add(new Borrower("Tim", "i_liketoRead47"));
+        borrowers.add(new Borrower("Pam", "hardcoverLover"));
+        borrowers.add(new Borrower("Mort", "ineedsome@coffee"));
+
+        //Initialize 2 librarians and give them unique name and password
+        librarians.add(new Librarian("Ruth", "keep!quiet"));
+        librarians.add(new Librarian("Rachael", "bestLibrarianEver_"));
+
 
         //As we want 20 unique books the copy number at the start will all be different
         //RESP_01_test_4() checks that each copy number is unique. To satisfy this make sure each number is different
@@ -41,12 +59,12 @@ public class LibrarySystem {
 
     //Create a getter to get all people that have borrowed a book (They will be added to the Borrower list)
     public ArrayList<Borrower> getBorrowers() {
-        return new ArrayList<Borrower>();
+        return borrowers;
     }
 
     //Create a getter to get all people who are librarians (Can have more than 1 librarian)
     public ArrayList<Librarian> getLibrarians() {
-        return new ArrayList<Librarian>();
+        return librarians;
     }
 
 
