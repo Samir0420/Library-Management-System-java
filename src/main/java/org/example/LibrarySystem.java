@@ -76,6 +76,13 @@ public class LibrarySystem {
 
     //Create a function that will log in the user to new session as currentUser
     public void login(String username, String password) {
+        //Create a user that will be checked for valid credentials
+        User validUser = authenticateUser(username, password);
+
+        //If authentication is successful (exists as borrower or librarian), set the user as currentUser
+        if(validUser != null) {
+            currentUser = validUser;
+        }
 
     }
 
@@ -96,7 +103,7 @@ public class LibrarySystem {
 
     //Create a getter to get the current user in the login session
     public User getCurrentUser() {
-        return new Borrower("dummyUser", "dummyPass");
+        return currentUser;
     }
 
 

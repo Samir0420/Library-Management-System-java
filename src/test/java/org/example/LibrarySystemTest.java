@@ -244,12 +244,12 @@ public class LibrarySystemTest {
     void RESP_04_test_3() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        //Provide credentials to log into the system
+        //Provide incorrect credentials to log into the system
         librarySystem.login("blah", "blahblah");
 
         User currentUser = librarySystem.getCurrentUser();
 
-        //Check if user is null (will fail as we gave dummy info for currentUser)
+        //Check if user is null (null means user is incorrect)
         assertNull(currentUser);
     }
 
