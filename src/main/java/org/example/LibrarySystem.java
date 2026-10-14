@@ -174,7 +174,30 @@ public class LibrarySystem {
 
     //Create a getter that returns the next available Borrower once the book has been returnined
     public Borrower getNextBorrowerForAvailableBook(BookTitle bookTitle) {
-        return new Borrower("blablahuser", "blahblahpass"); //The credentials of the next borrower are incorrect
+        //Check if there is an available physical copy
+        boolean availableCopyFound = false;
+
+        //Loop through every copy of the title passed in
+        for (BookCopy bookCopy : bookTitle.getCopies()) {
+            //if an available copy is found break out of loop -> Find the first borrower waiting in queue for that bookTitle and return credentials
+            if (bookCopy.getStatus() == BookStatus.AVAILABLE) {
+                availableCopyFound = true;
+                break;
+            }
+        }
+
+        //If no copy is available, no borrower should receive it yet
+        if (!availableCopyFound) {
+            return null;
+        }
+
+        //If nobody is waiting on hold, there is no next borrower so return null
+        if (bookTitle.getBookHoldingQueue().isEmpty()) {
+            return null;
+        }
+
+        //Return the borrower at the front of the hold queue
+        return bookTitle.getBookHoldingQueue().get(0);
     }
 
     public String getBorrowingConfirmation(Borrower borrower, BookCopy bookCopy) {

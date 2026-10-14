@@ -1146,7 +1146,7 @@ public class LibrarySystemTest {
         Borrower nextBorrower = librarySystem.getNextBorrowerForAvailableBook(bookTitle);
 
         //See if the next borrower in queue for the book matches with selected borrower
-        assertEquals(firstBorrower, nextBorrower); //Will fail as test credentials used
+        assertEquals(firstBorrower, nextBorrower);
     }
 
     //RESP_22_test_2() - First borrower is selected when multiple borrowers are waiting
@@ -1175,7 +1175,7 @@ public class LibrarySystemTest {
         Borrower nextBorrower = librarySystem.getNextBorrowerForAvailableBook(bookTitle);
 
         //Make sure the firstBorrower is also the same person waiting for the book
-        assertEquals(firstBorrower, nextBorrower); //Will fail as test credentials used
+        assertEquals(firstBorrower, nextBorrower);
     }
 
     //RESP_22_test_3() - No hold queue means there is no next borrower
@@ -1193,7 +1193,7 @@ public class LibrarySystemTest {
         Borrower nextBorrower = librarySystem.getNextBorrowerForAvailableBook(bookTitle);
 
         //There should be no borrower waiting for this book
-        assertNull(nextBorrower); //Will fail as we use test credentials
+        assertNull(nextBorrower);
     }
 
 }
