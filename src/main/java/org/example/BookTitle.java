@@ -33,4 +33,20 @@ public class BookTitle {
     public ArrayList<Borrower> getBookHoldingQueue() {
         return bookHoldingQueue;
     }
+
+    //Create a getter to return the title of the book
+    public String getTitle() {
+        return title;
+    }
+
+    //Create a getter to return the author of the book
+    public String getAuthor() {
+        return author;
+    }
+
+    //Create a getter that will check the book availability for given borrower
+    public String getAvailabilityForBorrower(Borrower borrower) {
+        return "Temp message blah blah";
+    }
+
 }

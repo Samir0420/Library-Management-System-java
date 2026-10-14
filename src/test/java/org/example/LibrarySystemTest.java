@@ -1,5 +1,6 @@
 package org.example;
 
+import java.awt.print.Book;
 import java.util.ArrayList;
 
 //Import the @Test annotation from JUnit to indicate when method is a test
@@ -431,6 +432,59 @@ public class LibrarySystemTest {
 
         //Borrower should now have 2 borrowed books
         assertEquals(2, borrowedBookCount);
+    }
+
+    //RESP_08_test_1() - System provides all book titles in the collection
+    @Test
+    void RESP_08_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Get the number of book titles available in the collection
+        int numofBookTitles = librarySystem.getBookTitles().size();
+
+        //Confirm all 20 book titles are provided
+        assertEquals(20, numofBookTitles);
+
+    }
+
+    //RESP_08_test_2() - Each book title provides title and author information
+    @Test
+    void RESP_08_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Make sure the collection contains the initialized books
+        assertEquals(20, librarySystem.getBookTitles().size());
+
+        //Loop through each book title in out collection
+        for(BookTitle bookTitle : librarySystem.getBookTitles()) {
+            //Check if book has a title and author
+            assertNotNull(bookTitle.getTitle());
+            assertNotNull(bookTitle.getAuthor());
+        }
+    }
+
+    //RESP_08_test_3() - Each book title provides availability information for the borrower
+    @Test
+    void RESP_08_test_3() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+
+        //Make sure the collection contains the initialized books
+        assertEquals(20, librarySystem.getBookTitles().size());
+
+        //Loop through each title from all book titles
+        for (BookTitle bookTitle : librarySystem.getBookTitles()) {
+
+            //Store the availability for the borrower (Is book available for Borrower?)
+            String availability = bookTitle.getAvailabilityForBorrower(borrower);
+
+            //Availability information should be provided
+            assertNotNull(availability);
+
+            //Availability should eventually be either Available or Unavailable. Cannot be NULL
+            assertTrue(availability.equals("Available") || availability.equals("Unavailable")); //Will fail as availability message says different
+        }
     }
 
 }
