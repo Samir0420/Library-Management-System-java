@@ -980,4 +980,35 @@ public class LibrarySystemTest {
         assertFalse(bookTitle.getBookHoldingQueue().contains(borrower));
     }
 
+    //RESP_18_test_1() - Borrower with 3 books is rejected
+    @Test
+    void RESP_18_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+
+        //Give the borrower three books
+        borrower.addBorrowedBook(librarySystem.getBookTitles().get(0).getCopies().get(0));
+        borrower.addBorrowedBook(librarySystem.getBookTitles().get(1).getCopies().get(0));
+        borrower.addBorrowedBook(librarySystem.getBookTitles().get(2).getCopies().get(0));
+
+        //Borrower has reached the maximum limit -> Should return false
+        assertFalse(librarySystem.canBorrowSelectedBook(borrower)); //Test will fail as the method wants >=3 books which will return true for this test
+    }
+
+    //RESP_18_test_2() - Borrower with fewer than 3 books is allowed
+    @Test
+    void RESP_18_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+
+        //Give the borrower two books
+        borrower.addBorrowedBook(librarySystem.getBookTitles().get(0).getCopies().get(0));
+        borrower.addBorrowedBook(librarySystem.getBookTitles().get(1).getCopies().get(0));
+
+        //Borrower is still below the maximum limit -> Should be allowed to borrow the book
+        assertTrue(librarySystem.canBorrowSelectedBook(borrower)); //Test will fail as method wants >= 3 but the count is 2
+    }
+
 }
