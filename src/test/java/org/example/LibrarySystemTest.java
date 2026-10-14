@@ -779,4 +779,40 @@ public class LibrarySystemTest {
         assertEquals(1, librarySystem.getBorrowTransactions().size());
     }
 
+    //RESP_14_test_1() - Borrowed copy is added to the borrower's account
+    @Test
+    void RESP_14_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+
+        //Take borrower and bookCopy -> Update the array where each borrower keeps track of all their borrowed books
+        librarySystem.updateBorrowStatusAfterTransaction(borrower, bookCopy); //Will fail as nothing was added to borrower account
+
+        //Confirm the borrower now has the borrowed copy by checking array size
+        assertEquals(1, borrower.getBorrowedBooks().size());
+
+        //Confirm the correct copy was added
+        assertEquals(bookCopy, borrower.getBorrowedBooks().get(0));
+    }
+
+    //RESP_14_test_2() - Borrowed copy status changes to CHECKED_OUT
+    @Test
+    void RESP_14_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+
+        //Starting copy should be available
+        assertEquals(BookStatus.AVAILABLE, bookCopy.getStatus());
+
+        //Take borrower and bookCopy -> Update the array where each borrower keeps track of all their borrowed books
+        librarySystem.updateBorrowStatusAfterTransaction(borrower, bookCopy);
+
+        //Confirm the borrowed copy is now checked out
+        assertEquals(BookStatus.CHECKED_OUT, bookCopy.getStatus()); //Will fail as book status was not changed. Shows AVAILABLE still
+    }
+
 }

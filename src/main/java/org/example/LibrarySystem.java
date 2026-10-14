@@ -1,5 +1,7 @@
 package org.example;
 
+import com.sun.jdi.BooleanValue;
+
 import java.awt.print.Book;
 import java.util.ArrayList;
 
@@ -105,6 +107,10 @@ public class LibrarySystem {
 
         //Store the transaction in the array
         borrowTransactions.add(transaction);
+    }
+
+    public void updateBorrowStatusAfterTransaction(Borrower borrower, BookCopy bookCopy) {
+        //Leave blank to fail tests
     }
 
     //Create a getter to get transactions array for all borrowed books
