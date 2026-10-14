@@ -118,8 +118,8 @@ public class LibrarySystem {
     }
 
     public void removeBorrowerFromHoldQueue(Borrower borrower, BookTitle bookTitle) {
-
-        //Keep empty to fail test as borrower won't be removed
+        //Remove the borrower from the book title's hold queue
+        bookTitle.getBookHoldingQueue().remove(borrower);
     }
 
     //Create a getter to get transactions array for all borrowed books
