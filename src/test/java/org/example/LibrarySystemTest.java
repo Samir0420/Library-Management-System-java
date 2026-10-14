@@ -233,7 +233,7 @@ public class LibrarySystemTest {
 
         User currentUser = librarySystem.getCurrentUser();
 
-        //Confirm that currentUser is same as user passed (will fail as getter returns null)
+        //Confirm that currentUser is same as user passed
         assertNotNull(currentUser);
 
         //Confirm that the current user is the correct borrower
@@ -266,10 +266,10 @@ public class LibrarySystemTest {
         ArrayList<String> operations = librarySystem.getAvailableOperations();
 
         //Confirm borrower received correct operations
-        assertEquals(3, operations.size()); //Will fail as there is only 1 operation
-        assertEquals("Borrow Book", operations.get(0)); //Will fail as we have a temporary operation
-        assertEquals("Return Book", operations.get(1)); //Will fail as we don't have any operation in index 1
-        assertEquals("Log Out", operations.get(2)); //Will fail as we don't have any operations in index 2
+        assertEquals(3, operations.size());
+        assertEquals("Borrow Book", operations.get(0));
+        assertEquals("Return Book", operations.get(1));
+        assertEquals("Log Out", operations.get(2));
     }
 
     //RESP_05_test_2() - If user Librarian -> Provide librarian operations
@@ -283,10 +283,10 @@ public class LibrarySystemTest {
         ArrayList<String> operations = librarySystem.getAvailableOperations();
 
         //Confirm librarian received correct operations
-        assertEquals(3, operations.size()); //Will fail as there is only 1 operation
-        assertEquals("Add Book", operations.get(0)); //Will fail as we have a temporary operation
-        assertEquals("Remove Book", operations.get(1)); //Will fail as we don't have any operation in index 1
-        assertEquals("Log Out", operations.get(2)); //Will fail as we don't have any operations in index 2
+        assertEquals(3, operations.size());
+        assertEquals("Add Book", operations.get(0));
+        assertEquals("Remove Book", operations.get(1));
+        assertEquals("Log Out", operations.get(2));
     }
 
     //RESP_05_test_3() - If no user logged in -> No operations provided
@@ -297,7 +297,7 @@ public class LibrarySystemTest {
         ArrayList<String> operations = librarySystem.getAvailableOperations();
 
         //No user is logged in, so no role operations should be available
-        assertEquals(0, operations.size()); //Will fail as we have a test operation so size=1
+        assertEquals(0, operations.size());
     }
 
     //RESP_06_test_1() - First borrower in hold queue receives notification when copy is available
@@ -315,7 +315,7 @@ public class LibrarySystemTest {
         String notification = librarySystem.getHoldInfo(borrower);
 
         //Borrower should be notified that their held book is available
-        assertEquals("Held book is available", notification); //Will fail as we have a temp notification
+        assertEquals("Held book is available", notification);
     }
 
     //RESP_06_test_2() - Borrower does not receive notification when they are not first in queue
@@ -335,7 +335,7 @@ public class LibrarySystemTest {
         //Store notification that will be displayed to the secondBorrower
         String notification = librarySystem.getHoldInfo(secondBorrower);
 
-        //Check if secondBorrower gets notification (Will fail as we have a temporary notification
+        //Check if secondBorrower gets notification
         assertNull(notification);
     }
 
@@ -372,6 +372,65 @@ public class LibrarySystemTest {
 
         //Borrower is not waiting for any title so notificatio should be sent
         assertNull(notification);
+    }
+
+    //RESP_07_test_1() - New borrower starts with 0 borrowed books
+    @Test
+    void RESP_07_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab the first borrower from the list
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+
+        //Get the count of how many books the borrower has checked out
+        int borrowedBookCount = borrower.getBorrowedBookCount();
+
+        //New borrower should start with 0 books borrowed
+        assertEquals(0, borrowedBookCount); //Will fail as borrowedBookCount returns -1
+    }
+
+    //RESP_07_test_2() - Borrower with one borrowed book has count of 1
+    @Test
+    void RESP_07_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab the first borrower
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+
+        //Grab the first copy of the book
+        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+
+        //The borrower will now borrow the book
+        borrower.addBorrowedBook(bookCopy);
+
+        int borrowedBookCount = borrower.getBorrowedBookCount();
+
+        //Borrower should now have 1 book borrowed
+        assertEquals(1, borrowedBookCount); //Will fail as count returns -1
+    }
+
+    //RESP_07_test_3() - Borrowed-book count matches the number of borrowed books
+    @Test
+    void RESP_07_test_3() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+
+        //Grab the first copy of the book
+        BookCopy firstBookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+
+        //Grab the second copy of the book
+        BookCopy secondBookCopy = librarySystem.getBookTitles().get(1).getCopies().get(0);
+
+        //Add two borrowed books
+        borrower.addBorrowedBook(firstBookCopy);
+        borrower.addBorrowedBook(secondBookCopy);
+
+        //Grab the count of books borrowed by borrower
+        int borrowedBookCount = borrower.getBorrowedBookCount();
+
+        //Borrower should now have 2 borrowed books
+        assertEquals(2, borrowedBookCount); //Will fail as count returns -1
     }
 
 }
