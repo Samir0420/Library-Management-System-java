@@ -90,7 +90,8 @@ public class LibrarySystem {
 
     //This function will allow the passed in book title to be selected by the borrower
     public void selectBookTitle(BookTitle bookTitle) {
-
+        //Store the book title selected by the borrower
+        selectedBookTitle = bookTitle;
     }
 
     //Create a getter to return the list of all book titles in collection
@@ -115,12 +116,24 @@ public class LibrarySystem {
 
     //Create a getter to get the information of book title
     public BookTitle getSelectedBookTitle() {
-        return null; //Fail condition
+        return selectedBookTitle;
     }
 
     //Create a getter that will take in a borrower and return the borrowing details
     public String getBorrowingDetails(Borrower borrower) {
-        return "This is temp message";
+
+        //If no book was selected, meaning no details to provide
+        if(selectedBookTitle == null) {
+            return null;
+        }
+
+        //Get the availability of the selected title for the passed in borrower
+        String availability = selectedBookTitle.getAvailabilityForBorrower(borrower);
+
+        //Create the detail message that will be outputted
+        String details = "Book Title: " + selectedBookTitle.getTitle() + ", Author: " + selectedBookTitle.getAuthor() + ", Availability: " + availability;
+        
+        return details;
     }
 
     public ArrayList<String> getAvailableOperations() {

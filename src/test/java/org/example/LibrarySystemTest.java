@@ -570,7 +570,7 @@ public class LibrarySystemTest {
         librarySystem.selectBookTitle(bookTitle);
 
         //Confirm if book has been recorded
-        assertEquals(bookTitle, librarySystem.getSelectedBookTitle()); //Will fail as null
+        assertEquals(bookTitle, librarySystem.getSelectedBookTitle());
 
 
     }
@@ -588,11 +588,13 @@ public class LibrarySystemTest {
         //Store the string with all borrowing details with the given borrower
         String details = librarySystem.getBorrowingDetails(borrower);
 
+        //System.out.println(details); //Used for testing output
+
         //Confirm if the details contain book title
         assertTrue(details.contains(bookTitle.getTitle()));
 
         //Confirm if the details contains author name
-        assertTrue(details.contains(bookTitle.getAuthor())); //Will fail as we are using a temp string mesage
+        assertTrue(details.contains(bookTitle.getAuthor()));
 
     }
 
@@ -610,8 +612,10 @@ public class LibrarySystemTest {
         //Store the borrowing details
         String details = librarySystem.getBorrowingDetails(borrower);
 
+        //System.out.println(details); //Used for testing
+
         //Confirm availability information is included
-        assertTrue(details.contains("Available")); //Will fail as we are using temp message
+        assertTrue(details.contains("Available"));
     }
 
 }
