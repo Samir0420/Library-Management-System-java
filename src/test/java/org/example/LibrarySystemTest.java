@@ -727,4 +727,56 @@ public class LibrarySystemTest {
         assertNull(selectedBookCopy); //Will now return null
     }
 
+    //RESP_13_test_1() - Transaction records the borrower
+    @Test
+    void RESP_13_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Select the first borrower selecting the first book with first copy
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+
+        //Pass in the borrower and bookCopy to record a transaction
+        librarySystem.recordBorrowTransaction(borrower, bookCopy);
+
+        //Get the first transaction recorded
+        BorrowTransaction transaction = librarySystem.getBorrowTransactions().get(0);
+
+        //Confirm the transaction records the correct borrower
+        assertEquals(borrower, transaction.getBorrower()); //Will fail as transaction returns null
+    }
+
+    //RESP_13_test_2() - Transaction records the physical book copy
+    @Test
+    void RESP_13_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+
+        //Pass in the borrower and bookCopy to record a transaction
+        librarySystem.recordBorrowTransaction(borrower, bookCopy);
+
+        //Get the first transaction record
+        BorrowTransaction transaction = librarySystem.getBorrowTransactions().get(0);
+
+        //Confirm the transaction records the correct book copy
+        assertEquals(bookCopy, transaction.getBookCopy()); //Will fail as transaction returns null
+    }
+
+    //RESP_13_test_3() - System stores the borrowing transaction
+    @Test
+    void RESP_13_test_3() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+
+        //Pass in the borrower and bookCopy to record a transaction
+        librarySystem.recordBorrowTransaction(borrower, bookCopy);
+
+        //Confirm one borrowing transaction has been stored
+        assertEquals(1, librarySystem.getBorrowTransactions().size()); //Will pass with a dummy transaction but not correct
+    }
+
 }

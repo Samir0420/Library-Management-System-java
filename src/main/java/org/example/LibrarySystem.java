@@ -10,6 +10,7 @@ public class LibrarySystem {
     private ArrayList<Librarian> librarians;
     private User currentUser;
     private BookTitle selectedBookTitle;
+    private ArrayList<BorrowTransaction> borrowTransactions;
 
     public LibrarySystem() {
         //Create new array with all book titles (Initialize 20 unique books at the start)
@@ -18,6 +19,9 @@ public class LibrarySystem {
         //Create new array to keep track of all librarians and borrowers
         borrowers = new ArrayList<Borrower>();
         librarians = new ArrayList<Librarian>();
+
+        //Initialize the array recording our transaction for borrowing books
+        borrowTransactions = new ArrayList<BorrowTransaction>();
 
         //Initialize 5 borrowers and give them a unique name and password
         borrowers.add(new Borrower("Samir", "sam.123"));
@@ -94,6 +98,16 @@ public class LibrarySystem {
         selectedBookTitle = bookTitle;
     }
 
+    //Create a function to record a transaction when passed in borrower chooses a specific bookCopy
+    public void recordBorrowTransaction(Borrower borrower, BookCopy bookCopy) {
+        borrowTransactions.add(new BorrowTransaction()); //Record a dummy transaction
+    }
+
+    //Create a getter to get transactions array for all borrowed books
+    public ArrayList<BorrowTransaction> getBorrowTransactions() {
+        return borrowTransactions;
+    }
+
     //Create a getter to return the list of all book titles in collection
     public ArrayList<BookTitle> getBookTitles(){
         return bookTitles;
@@ -132,7 +146,7 @@ public class LibrarySystem {
 
         //Create the detail message that will be outputted
         String details = "Book Title: " + selectedBookTitle.getTitle() + ", Author: " + selectedBookTitle.getAuthor() + ", Availability: " + availability;
-        
+
         return details;
     }
 
