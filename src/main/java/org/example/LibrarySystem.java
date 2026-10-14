@@ -129,7 +129,11 @@ public class LibrarySystem {
     }
 
     public void processReturn(Borrower borrower, BookCopy bookCopy) {
-        //Leave function logic empty to make the tests fail
+        //Remove the returned book from the borrower's borrowed books
+        borrower.getBorrowedBooks().remove(bookCopy);
+
+        //Change the physical book copy back to available
+        bookCopy.setStatus(BookStatus.AVAILABLE);
     }
 
     //Create a getter to get transactions array for all borrowed books
