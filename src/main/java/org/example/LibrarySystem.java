@@ -160,12 +160,8 @@ public class LibrarySystem {
 
     //Create a getter that takes in the borrower and provides the list
     public ArrayList<BookCopy> getBorrowedBooksFor(Borrower borrower) {
-
-        //Create an array that will add the bookCopy
-        ArrayList<BookCopy> temporaryList = new ArrayList<BookCopy>();
-        temporaryList.add(new BookCopy(-1));
-
-        return temporaryList;
+        //Return all books currently borrowed by this borrower
+        return borrower.getBorrowedBooks();
     }
 
     public String getBorrowingConfirmation(Borrower borrower, BookCopy bookCopy) {
