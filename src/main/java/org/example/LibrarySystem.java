@@ -127,6 +127,28 @@ public class LibrarySystem {
     }
 
     public String getHoldInfo(Borrower borrower) {
-        return "This is a temporary book message";
+        //Loop through every book title in the library
+        for (BookTitle bookTitle : bookTitles) {
+
+            //Check if there is anyone in the hold queue
+            if (!bookTitle.getBookHoldingQueue().isEmpty()) {
+
+                //Check if this borrower is first in the hold queue
+                if (bookTitle.getBookHoldingQueue().get(0) == borrower) {
+
+                    //Loop through all copies of this title
+                    for (BookCopy bookCopy : bookTitle.getCopies()) {
+
+                        //If at least one copy is available, notify the borrower
+                        if (bookCopy.getStatus() == BookStatus.AVAILABLE) {
+                            return "Held book is available";
+                        }
+                    }
+                }
+            }
+        }
+
+        //No held title is currently available for this borrower
+        return null;
     }
 }
