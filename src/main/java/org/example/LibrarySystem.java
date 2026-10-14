@@ -110,7 +110,11 @@ public class LibrarySystem {
     }
 
     public void updateBorrowStatusAfterTransaction(Borrower borrower, BookCopy bookCopy) {
-        //Leave blank to fail tests
+        //Add the bookCopy to the borrowers account
+        borrower.addBorrowedBook(bookCopy);
+
+        //Change the book status to CHECKED_OUT as it has now been borrowed by borrower
+        bookCopy.setStatus(BookStatus.CHECKED_OUT);
     }
 
     //Create a getter to get transactions array for all borrowed books
