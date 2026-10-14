@@ -126,5 +126,7 @@ public class LibrarySystem {
         return operations;
     }
 
-
+    public String getHoldInfo(Borrower borrower) {
+        return "This is a temporary book message";
+    }
 }

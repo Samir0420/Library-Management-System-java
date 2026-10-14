@@ -20,4 +20,9 @@ public class BookCopy {
     public BookStatus getStatus() {
         return status;
     }
+
+    //Create a setter that sets the status of the book
+    public void setStatus(BookStatus status) {
+        this.status = status;
+    }
 }

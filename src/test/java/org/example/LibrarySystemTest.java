@@ -300,4 +300,78 @@ public class LibrarySystemTest {
         assertEquals(0, operations.size()); //Will fail as we have a test operation so size=1
     }
 
+    //RESP_06_test_1() - First borrower in hold queue receives notification when copy is available
+    @Test
+    void RESP_06_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //Place borrower first in the hold queue
+        bookTitle.getBookHoldingQueue().add(borrower);
+
+        //Store the notification that will be displayed to the borrower
+        String notification = librarySystem.getHoldInfo(borrower);
+
+        //Borrower should be notified that their held book is available
+        assertEquals("Held book is available", notification); //Will fail as we have a temp notification
+    }
+
+    //RESP_06_test_2() - Borrower does not receive notification when they are not first in queue
+    @Test
+    void RESP_06_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower firstBorrower = librarySystem.getBorrowers().get(0);
+        Borrower secondBorrower = librarySystem.getBorrowers().get(1);
+
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //Add two borrowers to the hold queue
+        bookTitle.getBookHoldingQueue().add(firstBorrower);
+        bookTitle.getBookHoldingQueue().add(secondBorrower);
+
+        //Store notification that will be displayed to the secondBorrower
+        String notification = librarySystem.getHoldInfo(secondBorrower);
+
+        //Check if secondBorrower gets notification (Will fail as we have a temporary notification
+        assertNull(notification);
+    }
+
+    //RESP_06_test_3() - First borrower receives no notification when no copy is available
+    @Test
+    void RESP_06_test_3() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //Place borrower first in the hold queue
+        bookTitle.getBookHoldingQueue().add(borrower);
+
+        //Make the only copy unavailable
+        bookTitle.getCopies().get(0).setStatus(BookStatus.CHECKED_OUT);
+
+        String notification = librarySystem.getHoldInfo(borrower);
+
+        //There is no available copy, so no notification should be provided
+        assertNull(notification);
+
+    }
+
+    //RESP_06_test_4() - Borrower with no hold receives no notification
+    @Test
+    void RESP_06_test_4() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab the first borrower at index 0
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+
+        String notification = librarySystem.getHoldInfo(borrower);
+
+        //Borrower is not waiting for any title so notificatio should be sent
+        assertNull(notification);
+    }
+
 }
