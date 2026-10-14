@@ -53,7 +53,10 @@ public class BookTitle {
 
     //Once a borrower is confirmed to be placed on hold -> Place them on hold
     public void placeHold(Borrower borrower) {
-
+        //Only add the borrower if they are eligible to place a hold. Call the  canPlaceHold function we implemented in RESP-16 to check for eligibility
+        if (canPlaceHold(borrower)) {
+            getBookHoldingQueue().add(borrower);
+        }
     }
 
     //Create getter to return the list of copies for the given title
