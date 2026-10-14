@@ -26,7 +26,29 @@ public class BookTitle {
 
     //This function will check when a borrower is allowed to place a hold
     public boolean canPlaceHold(Borrower borrower) {
-        return false;
+        //Go through each book copy
+        for (BookCopy bookCopy : copies) {
+            //Check if status is available. If yes -> No need to place hold
+            if (bookCopy.getStatus() == BookStatus.AVAILABLE) {
+                return false;
+            }
+        }
+
+        //Check for borrower name in the queue. If yes -> cannot place hold
+        if (getBookHoldingQueue().contains(borrower)) {
+            return false;
+        }
+
+        //Go through each borrowed book by the borrower. If book checked out -> Cannot place hold
+        for (BookCopy borrowedBook : borrower.getBorrowedBooks()) {
+
+            if (copies.contains(borrowedBook)) {
+                return false;
+            }
+        }
+
+        //If all the above rules are met -> Means borrower can place hold
+        return true;
     }
 
     //Create getter to return the list of copies for the given title

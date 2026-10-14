@@ -872,7 +872,7 @@ public class LibrarySystemTest {
         bookTitle.getCopies().get(0).setStatus(BookStatus.CHECKED_OUT);
 
         //Borrower should be allowed to place a hold when book title is unavailable
-        assertTrue(bookTitle.canPlaceHold(borrower)); //Will fail and method returns false
+        assertTrue(bookTitle.canPlaceHold(borrower));
     }
 
     //RESP_16_test_2() - Borrower cannot place hold when a copy is available
@@ -884,7 +884,7 @@ public class LibrarySystemTest {
         BookTitle bookTitle = librarySystem.getBookTitles().get(0);
 
         //Starting copy is AVAILABLE -> Should be able to place a hold
-        assertFalse(bookTitle.canPlaceHold(borrower)); //Will pass but logic not created
+        assertFalse(bookTitle.canPlaceHold(borrower));
     }
 
     //RESP_16_test_3() - Borrower cannot place duplicate hold
@@ -902,7 +902,7 @@ public class LibrarySystemTest {
         bookTitle.getBookHoldingQueue().add(borrower);
 
         //Borrower should not be eligible for another hold as they are already in the queue (Extension of 6a)
-        assertFalse(bookTitle.canPlaceHold(borrower)); //Will pass but logic not created
+        assertFalse(bookTitle.canPlaceHold(borrower));
     }
 
     //RESP_16_test_4() - Borrower cannot hold a title they already have checked out
@@ -921,7 +921,7 @@ public class LibrarySystemTest {
         borrower.addBorrowedBook(bookCopy);
 
         //Borrower should not be allowed to place a hold on the same title if they are the one borrowing the book
-        assertFalse(bookTitle.canPlaceHold(borrower)); //Will pass but logic not created
+        assertFalse(bookTitle.canPlaceHold(borrower));
     }
 
     //RESP_16_test_5() - Borrower at 3-book limit may still place a hold
@@ -944,7 +944,7 @@ public class LibrarySystemTest {
         holdTitle.getCopies().get(0).setStatus(BookStatus.CHECKED_OUT);
 
         //Borrower may still place a hold even though they already have 3 books
-        assertTrue(holdTitle.canPlaceHold(borrower)); //Will fail as method returns true
+        assertTrue(holdTitle.canPlaceHold(borrower));
     }
 
 }
