@@ -51,6 +51,11 @@ public class BookTitle {
         return true;
     }
 
+    //Once a borrower is confirmed to be placed on hold -> Place them on hold
+    public void placeHold(Borrower borrower) {
+
+    }
+
     //Create getter to return the list of copies for the given title
     public ArrayList<BookCopy> getCopies() {
         return copies;

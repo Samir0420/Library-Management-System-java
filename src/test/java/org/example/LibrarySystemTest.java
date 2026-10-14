@@ -947,4 +947,37 @@ public class LibrarySystemTest {
         assertTrue(holdTitle.canPlaceHold(borrower));
     }
 
+    //RESP_17_test_1() - Eligible borrower is added to the hold queue after validating
+    @Test
+    void RESP_17_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //Make the title unavailable so a hold is allowed
+        bookTitle.getCopies().get(0).setStatus(BookStatus.CHECKED_OUT);
+
+        //Place the borrower on hold
+        bookTitle.placeHold(borrower);
+
+        //Confirm borrower was added to the queue
+        assertTrue(bookTitle.getBookHoldingQueue().contains(borrower)); //Will fail as placeHold function not implemented
+    }
+
+    //RESP_17_test_2() - Ineligible borrower is not added to the hold queue
+    @Test
+    void RESP_17_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //The starting copy is AVAILABLE, so a hold should not be allowed
+        bookTitle.placeHold(borrower);
+
+        //Confirm borrower was not added
+        assertFalse(bookTitle.getBookHoldingQueue().contains(borrower));
+    }
+
 }
