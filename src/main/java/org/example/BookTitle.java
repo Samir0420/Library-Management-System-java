@@ -46,7 +46,17 @@ public class BookTitle {
 
     //Create a getter that will check the book availability for given borrower
     public String getAvailabilityForBorrower(Borrower borrower) {
-        return "Temp message blah blah";
+        //Loop through every copy of this book title
+        for (BookCopy bookCopy : copies) {
+
+            //If at least one copy is available, the title is available
+            if (bookCopy.getStatus() == BookStatus.AVAILABLE) {
+                return "Available";
+            }
+        }
+
+        //If no copies are available, the title is unavailable
+        return "Unavailable";
     }
 
 }
