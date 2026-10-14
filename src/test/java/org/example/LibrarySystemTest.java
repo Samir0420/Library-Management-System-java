@@ -627,7 +627,7 @@ public class LibrarySystemTest {
         Borrower borrower = librarySystem.getBorrowers().get(0);
 
         //New borrower has 0 borrowed books and should be eligible to borrow
-        assertTrue(borrower.canBorrowBook()); //Will fail due to incorrect condition set
+        assertTrue(borrower.canBorrowBook()); //Will pass now as 0 < 3
     }
 
     //RESP_11_test_2() - Check if borrower with 2 books can still borrow another book
@@ -646,7 +646,7 @@ public class LibrarySystemTest {
         borrower.addBorrowedBook(secondBookCopy);
 
         //Borrower is below the limit of 3
-        assertTrue(borrower.canBorrowBook()); //Will fail due to set condition
+        assertTrue(borrower.canBorrowBook()); //Will pass now as 2 < 3
     }
 
     //RESP_11_test_3() - Check if borrower with 3 books is stopped from borrowing more (Hits limit)
@@ -667,7 +667,7 @@ public class LibrarySystemTest {
         borrower.addBorrowedBook(thirdBookCopy);
 
         //Borrower has reached the borrowing limit
-        assertFalse(borrower.canBorrowBook()); //Will fail due to set condition. Returns true as it matched >= 3 but assertFalse expects false as borrower has hit the limit
+        assertFalse(borrower.canBorrowBook()); //Will check if 3 borrowed books < 3 book limit -> Return false -> Assert passes
     }
 
 }

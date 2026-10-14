@@ -22,7 +22,7 @@ public class Borrower extends User{
 
     //Create a function that will return a boolean val for whether the borrowe can borrow book or not
     public boolean canBorrowBook() {
-        return borrowedBooks.size() >= 3; //Provide incorrect logic (Should be <= 3)
+        return borrowedBooks.size() < 3;
     }
 
     //Create a getter that returns the list of borrowed books
