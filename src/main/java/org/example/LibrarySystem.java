@@ -159,8 +159,19 @@ public class LibrarySystem {
     }
 
     public String getBorrowingConfirmation(Borrower borrower, BookCopy bookCopy) {
-        //Add an incorrect message which will initially fail our tests
-        return "Temp confirmation message blah blah";
+        //Check that the borrower has this book copy
+        boolean borrowerHasBook = borrower.getBorrowedBooks().contains(bookCopy);
+
+        //Check that the physical copy is checked out
+        boolean bookIsCheckedOut = bookCopy.getStatus() == BookStatus.CHECKED_OUT;
+
+        //Only provide confirmation if both conditions are true
+        if (borrowerHasBook && bookIsCheckedOut) {
+            return "Borrowing successful";
+        }
+
+        //Borrowing transaction was not completed
+        return "Error borrowing book";
     }
 
     //Create a getter that will take in a borrower and return the borrowing details
