@@ -44,6 +44,11 @@ public class BookTitle {
         return author;
     }
 
+    public BookCopy getAvailableCopy() {
+        //Return book copy
+        return new BookCopy(-1); //Method will compile but not return one of the actual copies belonging to the title
+    }
+
     //Create a getter that will check the book availability for given borrower
     public String getAvailabilityForBorrower(Borrower borrower) {
         //First check if there is at least one available copy

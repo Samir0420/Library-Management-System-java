@@ -670,4 +670,61 @@ public class LibrarySystemTest {
         assertFalse(borrower.canBorrowBook()); //Will check if 3 borrowed books < 3 book limit -> Return false -> Assert passes
     }
 
+    //RESP_12_test_1() - Available copy of a title is selected
+    @Test
+    void RESP_12_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //Get the actual copy belonging to this title
+        BookCopy expectedBookCopy = bookTitle.getCopies().get(0);
+
+        //Ask the title to select an available copy
+        BookCopy selectedBookCopy = bookTitle.getAvailableCopy(); //Will fail as for the given book title there is no copy number with -1
+
+        //Confirm the correct available copy was selected
+        assertEquals(expectedBookCopy, selectedBookCopy);
+    }
+
+    //RESP_12_test_2() - System selects an available copy when another copy is checked out
+    @Test
+    void RESP_12_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //Get the original copy and make it unavailable
+        BookCopy firstBookCopy = bookTitle.getCopies().get(0);
+        firstBookCopy.setStatus(BookStatus.CHECKED_OUT);
+
+        //Create a new bookCopy using class and pass in a copy number
+        BookCopy availableBookCopy = new BookCopy(67);
+
+        //For our selected book title, add the new copy
+        bookTitle.getCopies().add(availableBookCopy);
+
+        //Select an available copy
+        BookCopy selectedBookCopy = bookTitle.getAvailableCopy(); //Will fail as -1 will be returned and not the new copy created
+
+        //Confirm the available copy was selected
+        assertEquals(availableBookCopy, selectedBookCopy);
+    }
+
+    //RESP_12_test_3() - No copy is selected when all copies are checked out
+    @Test
+    void RESP_12_test_3() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //Make the only copy unavailable
+        bookTitle.getCopies().get(0).setStatus(BookStatus.CHECKED_OUT);
+
+        BookCopy selectedBookCopy = bookTitle.getAvailableCopy();
+
+        //No available physical copy should be selected
+        assertNull(selectedBookCopy); //Will fail. Should return null if no copy available but will return -1
+    }
+
 }
