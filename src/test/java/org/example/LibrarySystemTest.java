@@ -1217,7 +1217,7 @@ public class LibrarySystemTest {
         librarySystem.recordHoldNotification(bookTitle);
 
         //The waiting borrower should be recorded
-        assertTrue(librarySystem.getHoldNotifications().contains(borrower)); //Will fail as notification does not contain correct borrower
+        assertTrue(librarySystem.getHoldNotifications().contains(borrower));
     }
 
     //RESP_23_test_2() - Only first borrower in queue is recorded
@@ -1252,7 +1252,7 @@ public class LibrarySystemTest {
         assertEquals(1, notifications.size());
 
         //It must be the first borrower in the hold queue. Validaite if names match
-        assertEquals(firstBorrower, notifications.get(0)); //Will fail as we passed in incorrect credentials
+        assertEquals(firstBorrower, notifications.get(0));
     }
 
     //RESP_23_test_3() - No hold queue means nobody is recorded
@@ -1271,6 +1271,34 @@ public class LibrarySystemTest {
 
         //Nobody should need a notification as no one is waiting
         assertEquals(0, librarySystem.getHoldNotifications().size());
+    }
+
+    //RESP_24_test_1() - Borrower with no borrowed books cannot return a book
+    @Test
+    void RESP_24_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+
+        //Borrower starts with no borrowed books -> No cannot return book -> Return false
+        assertFalse(librarySystem.canReturnBook(borrower)); //Will fail as we have intentionally made it so it fails
+    }
+
+    //RESP_24_test_2() - Borrower with a borrowed book can continue with return
+    @Test
+    void RESP_24_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Get borrower and bookCopy details for the scenario
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+
+        //Give the borrower one checked-out book
+        borrower.addBorrowedBook(bookCopy);
+        bookCopy.setStatus(BookStatus.CHECKED_OUT);
+
+        //Borrower should be allowed to return a book as count is at least 1
+        assertTrue(librarySystem.canReturnBook(borrower)); //Will fail as we have rigged the test
     }
 
 }

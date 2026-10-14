@@ -143,6 +143,11 @@ public class LibrarySystem {
         return borrower.canBorrowBook();
     }
 
+    //Create a function to check if a borrower can return a book (Edge case: No books to return)
+    public boolean canReturnBook(Borrower borrower) {
+        return borrower.getBorrowedBookCount() == 0;
+    }
+
     public void processReturn(Borrower borrower, BookCopy bookCopy) {
         //Remove the returned book from the borrower's borrowed books
         borrower.getBorrowedBooks().remove(bookCopy);
