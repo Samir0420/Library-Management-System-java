@@ -13,6 +13,7 @@ public class LibrarySystem {
     private User currentUser;
     private BookTitle selectedBookTitle;
     private ArrayList<BorrowTransaction> borrowTransactions;
+    private ArrayList<Borrower> holdNotification;
 
     public LibrarySystem() {
         //Create new array with all book titles (Initialize 20 unique books at the start)
@@ -24,6 +25,9 @@ public class LibrarySystem {
 
         //Initialize the array recording our transaction for borrowing books
         borrowTransactions = new ArrayList<BorrowTransaction>();
+
+        //Initialize a list of borrowers who should receive a notification that a borrowed book is now available
+        holdNotification = new ArrayList<Borrower>();
 
         //Initialize 5 borrowers and give them a unique name and password
         borrowers.add(new Borrower("Samir", "sam.123"));
@@ -109,6 +113,11 @@ public class LibrarySystem {
         borrowTransactions.add(transaction);
     }
 
+    //Create a function that takes records the notification for book holds when a book title has been passed in
+    public void recordHoldNotification(BookTitle bookTitle) {
+        holdNotification.add(new Borrower("blahblahtemp", "blahblahpass")); //Pass incorrect credentials to make tests fail
+    }
+
     public void updateBorrowStatusAfterTransaction(Borrower borrower, BookCopy bookCopy) {
         //Add the bookCopy to the borrowers account
         borrower.addBorrowedBook(bookCopy);
@@ -154,6 +163,11 @@ public class LibrarySystem {
     //Create a getter to get all people who are librarians (Can have more than 1 librarian)
     public ArrayList<Librarian> getLibrarians() {
         return librarians;
+    }
+
+    //Create a getter that will return the notification that needs to be send out for books on hold
+    public ArrayList<Borrower> getHoldNotifications() {
+        return holdNotification;
     }
 
     //Create a getter to get the current user in the login session

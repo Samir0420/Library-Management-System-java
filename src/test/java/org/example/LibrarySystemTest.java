@@ -1196,4 +1196,81 @@ public class LibrarySystemTest {
         assertNull(nextBorrower);
     }
 
+    //RESP_23_test_1() - First borrower is recorded for notification
+    @Test
+    void RESP_23_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookCopy bookCopy = bookTitle.getCopies().get(0);
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+
+        //Make title unavailable so borrower can place a hold
+        bookCopy.setStatus(BookStatus.CHECKED_OUT);
+        bookTitle.placeHold(borrower);
+
+        //Returned book becomes available
+        bookCopy.setStatus(BookStatus.AVAILABLE);
+
+        //Record who should be notified
+        librarySystem.recordHoldNotification(bookTitle);
+
+        //The waiting borrower should be recorded
+        assertTrue(librarySystem.getHoldNotifications().contains(borrower)); //Will fail as notification does not contain correct borrower
+    }
+
+    //RESP_23_test_2() - Only first borrower in queue is recorded
+    @Test
+    void RESP_23_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookCopy bookCopy = bookTitle.getCopies().get(0);
+
+        //Test scenario using multiple borrowers waiting
+        Borrower firstBorrower = librarySystem.getBorrowers().get(0);
+        Borrower secondBorrower = librarySystem.getBorrowers().get(1);
+
+        //Make title unavailable so holds can be placed
+        bookCopy.setStatus(BookStatus.CHECKED_OUT);
+
+        //Add both to the queue
+        bookTitle.placeHold(firstBorrower);
+        bookTitle.placeHold(secondBorrower);
+
+        //Returned book becomes available
+        bookCopy.setStatus(BookStatus.AVAILABLE);
+
+        librarySystem.recordHoldNotification(bookTitle);
+
+        //Store the notification
+        ArrayList<Borrower> notifications =
+                librarySystem.getHoldNotifications();
+
+        //Only one borrower should be recorded
+        assertEquals(1, notifications.size());
+
+        //It must be the first borrower in the hold queue. Validaite if names match
+        assertEquals(firstBorrower, notifications.get(0)); //Will fail as we passed in incorrect credentials
+    }
+
+    //RESP_23_test_3() - No hold queue means nobody is recorded
+    @Test
+    void RESP_23_test_3() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookCopy bookCopy = bookTitle.getCopies().get(0);
+
+        //Book is available and nobody is waiting
+        bookCopy.setStatus(BookStatus.AVAILABLE);
+
+        //Store the name of the person waiting -> Should be no one
+        librarySystem.recordHoldNotification(bookTitle);
+
+        //Nobody should need a notification as no one is waiting
+        assertEquals(0, librarySystem.getHoldNotifications().size());
+    }
+
 }
