@@ -1046,4 +1046,42 @@ public class LibrarySystemTest {
         assertEquals("Error borrowing book", confirmation); //Will fail as messages don't match
     }
 
+    //RESP_20_test_1() - Borrower with no borrowed books has an empty list
+    @Test
+    void RESP_20_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+
+        //Store the list of all borrowed books of the borrower
+        ArrayList<BookCopy> borrowedBooks = librarySystem.getBorrowedBooksFor(borrower);
+
+        //Borrower should have no books available to return
+        assertEquals(0, borrowedBooks.size());
+    }
+
+    //RESP_20_test_2() - Borrower returns the correct currently borrowed books
+    @Test
+    void RESP_20_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+
+        //Grab two books
+        BookCopy firstBookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+        BookCopy secondBookCopy = librarySystem.getBookTitles().get(1).getCopies().get(0);
+
+        //Add two books to the borrower's account
+        borrower.addBorrowedBook(firstBookCopy);
+        borrower.addBorrowedBook(secondBookCopy);
+
+        ArrayList<BookCopy> borrowedBooks = librarySystem.getBorrowedBooksFor(borrower);
+
+        //Confirm both borrowed books are provided
+        assertEquals(2, borrowedBooks.size());
+
+        assertTrue(borrowedBooks.contains(firstBookCopy));
+        assertTrue(borrowedBooks.contains(secondBookCopy));
+    }
+
 }

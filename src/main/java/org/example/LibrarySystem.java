@@ -158,6 +158,16 @@ public class LibrarySystem {
         return selectedBookTitle;
     }
 
+    //Create a getter that takes in the borrower and provides the list
+    public ArrayList<BookCopy> getBorrowedBooksFor(Borrower borrower) {
+
+        //Create an array that will add the bookCopy
+        ArrayList<BookCopy> temporaryList = new ArrayList<BookCopy>();
+        temporaryList.add(new BookCopy(-1));
+
+        return temporaryList;
+    }
+
     public String getBorrowingConfirmation(Borrower borrower, BookCopy bookCopy) {
         //Check that the borrower has this book copy
         boolean borrowerHasBook = borrower.getBorrowedBooks().contains(bookCopy);
