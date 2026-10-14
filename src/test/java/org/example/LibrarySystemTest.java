@@ -483,7 +483,7 @@ public class LibrarySystemTest {
             assertNotNull(availability);
 
             //Availability should eventually be either Available or Unavailable. Cannot be NULL
-            assertTrue(availability.equals("Available") || availability.equals("Unavailable")); //Will fail as availability message says different
+            assertTrue(availability.equals("Available") || availability.equals("Unavailable"));
         }
     }
 
@@ -553,9 +553,9 @@ public class LibrarySystemTest {
         bookTitle.getBookHoldingQueue().add(firstBorrower);
         bookTitle.getBookHoldingQueue().add(secondBorrower);
 
-        String availability = bookTitle.getAvailabilityForBorrower(secondBorrower);
+        String availability = bookTitle.getAvailabilityForBorrower(secondBorrower); //Now getAvailability for borrower checks if first borrower in queue is the same as borrowr passed for availability. If not, the return unavailable
 
-        assertEquals("Unavailable", availability); //Will fail as the getAvailabilityForBorrower method does not account for this yet
+        assertEquals("Unavailable", availability);
     }
 
 }

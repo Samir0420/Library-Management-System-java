@@ -46,16 +46,35 @@ public class BookTitle {
 
     //Create a getter that will check the book availability for given borrower
     public String getAvailabilityForBorrower(Borrower borrower) {
-        //Loop through every copy of this book title
+        //First check if there is at least one available copy
+        boolean availableCopyFound = false;
+
+        //Loop through all available book copies
         for (BookCopy bookCopy : copies) {
 
-            //If at least one copy is available, the title is available
+            //If book copy is available, change flag to true
             if (bookCopy.getStatus() == BookStatus.AVAILABLE) {
-                return "Available";
+                availableCopyFound = true;
+                break;
             }
         }
 
-        //If no copies are available, the title is unavailable
+        //If there are no available copies, the title is unavailable
+        if (!availableCopyFound) {
+            return "Unavailable";
+        }
+
+        //If there is no hold queue, the available copy can be borrowed
+        if (bookHoldingQueue.isEmpty()) {
+            return "Available";
+        }
+
+        //If there is a hold queue, only the first borrower can borrow the title
+        if (bookHoldingQueue.get(0) == borrower) {
+            return "Available";
+        }
+
+        //Another borrower is ahead in the hold queue
         return "Unavailable";
     }
 
