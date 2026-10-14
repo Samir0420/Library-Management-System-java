@@ -100,7 +100,11 @@ public class LibrarySystem {
 
     //Create a function to record a transaction when passed in borrower chooses a specific bookCopy
     public void recordBorrowTransaction(Borrower borrower, BookCopy bookCopy) {
-        borrowTransactions.add(new BorrowTransaction()); //Record a dummy transaction
+        //Create a borrowing transaction with the borrower and book copy
+        BorrowTransaction transaction = new BorrowTransaction(borrower, bookCopy);
+
+        //Store the transaction in the array
+        borrowTransactions.add(transaction);
     }
 
     //Create a getter to get transactions array for all borrowed books

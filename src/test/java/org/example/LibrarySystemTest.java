@@ -743,7 +743,7 @@ public class LibrarySystemTest {
         BorrowTransaction transaction = librarySystem.getBorrowTransactions().get(0);
 
         //Confirm the transaction records the correct borrower
-        assertEquals(borrower, transaction.getBorrower()); //Will fail as transaction returns null
+        assertEquals(borrower, transaction.getBorrower());
     }
 
     //RESP_13_test_2() - Transaction records the physical book copy
@@ -761,7 +761,7 @@ public class LibrarySystemTest {
         BorrowTransaction transaction = librarySystem.getBorrowTransactions().get(0);
 
         //Confirm the transaction records the correct book copy
-        assertEquals(bookCopy, transaction.getBookCopy()); //Will fail as transaction returns null
+        assertEquals(bookCopy, transaction.getBookCopy());
     }
 
     //RESP_13_test_3() - System stores the borrowing transaction
@@ -776,7 +776,7 @@ public class LibrarySystemTest {
         librarySystem.recordBorrowTransaction(borrower, bookCopy);
 
         //Confirm one borrowing transaction has been stored
-        assertEquals(1, librarySystem.getBorrowTransactions().size()); //Will pass with a dummy transaction but not correct
+        assertEquals(1, librarySystem.getBorrowTransactions().size());
     }
 
 }
