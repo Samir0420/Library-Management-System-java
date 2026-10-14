@@ -128,6 +128,10 @@ public class LibrarySystem {
         return borrower.canBorrowBook();
     }
 
+    public void processReturn(Borrower borrower, BookCopy bookCopy) {
+        //Leave function logic empty to make the tests fail
+    }
+
     //Create a getter to get transactions array for all borrowed books
     public ArrayList<BorrowTransaction> getBorrowTransactions() {
         return borrowTransactions;

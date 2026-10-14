@@ -1084,4 +1084,43 @@ public class LibrarySystemTest {
         assertTrue(borrowedBooks.contains(secondBookCopy));
     }
 
+    //RESP_21_test_1() - Returned book is removed from borrower's borrowed books list
+    @Test
+    void RESP_21_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab borrower and bookCopy info
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+
+        //Set up the book as currently borrowed
+        borrower.addBorrowedBook(bookCopy);
+        bookCopy.setStatus(BookStatus.CHECKED_OUT);
+
+        //Return the book
+        librarySystem.processReturn(borrower, bookCopy); //Won't do anything as logic has not been implemented
+
+        //The borrower should no longer have this book -> Return false when looking for book
+        assertFalse(borrower.getBorrowedBooks().contains(bookCopy)); //Test will fail as book will still be in list and remove did not happen
+    }
+
+    //RESP_21_test_2() - Returned book becomes available
+    @Test
+    void RESP_21_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+
+        //Set up the book as currently borrowed
+        borrower.addBorrowedBook(bookCopy);
+        bookCopy.setStatus(BookStatus.CHECKED_OUT);
+
+        //Return the book
+        librarySystem.processReturn(borrower, bookCopy);
+
+        //The returned physical copy should now be available
+        assertEquals(BookStatus.AVAILABLE, bookCopy.getStatus()); //Will fail as book not returned and status not changed
+    }
+
 }
