@@ -487,4 +487,75 @@ public class LibrarySystemTest {
         }
     }
 
+    //RESP_09_test_1() - Available copy and no hold queue means title is available
+    @Test
+    void RESP_09_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab the borrower and book title from array
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //Store the availability of the book for the borrower
+        String availability = bookTitle.getAvailabilityForBorrower(borrower);
+
+        //Check if the book is available
+        assertEquals("Available", availability);
+    }
+
+
+    //RESP_09_test_2() - No available copies means title is unavailable
+    @Test
+    void RESP_09_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //Make the only copy unavailable
+        bookTitle.getCopies().get(0).setStatus(BookStatus.CHECKED_OUT);
+
+        String availability = bookTitle.getAvailabilityForBorrower(borrower);
+
+        assertEquals("Unavailable", availability);
+    }
+
+
+    //RESP_09_test_3() - First borrower in hold queue can borrow an available copy
+    @Test
+    void RESP_09_test_3() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //Put this borrower first in the hold queue
+        bookTitle.getBookHoldingQueue().add(borrower);
+
+        String availability = bookTitle.getAvailabilityForBorrower(borrower);
+
+        assertEquals("Available", availability);
+    }
+
+
+    //RESP_09_test_4() - Borrower cannot borrow when another borrower is first in queue
+    @Test
+    void RESP_09_test_4() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab two individuals that want to borrow the same book
+        Borrower firstBorrower = librarySystem.getBorrowers().get(0);
+        Borrower secondBorrower = librarySystem.getBorrowers().get(1);
+
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //Another borrower is first in the queue
+        bookTitle.getBookHoldingQueue().add(firstBorrower);
+        bookTitle.getBookHoldingQueue().add(secondBorrower);
+
+        String availability = bookTitle.getAvailabilityForBorrower(secondBorrower);
+
+        assertEquals("Unavailable", availability); //Will fail as the getAvailabilityForBorrower method does not account for this yet
+    }
+
 }
