@@ -1,5 +1,6 @@
 package org.example;
 
+import java.awt.print.Book;
 import java.util.ArrayList;
 
 public class LibrarySystem {
@@ -8,6 +9,7 @@ public class LibrarySystem {
     private ArrayList<Borrower> borrowers;
     private ArrayList<Librarian> librarians;
     private User currentUser;
+    private BookTitle selectedBookTitle;
 
     public LibrarySystem() {
         //Create new array with all book titles (Initialize 20 unique books at the start)
@@ -86,6 +88,11 @@ public class LibrarySystem {
 
     }
 
+    //This function will allow the passed in book title to be selected by the borrower
+    public void selectBookTitle(BookTitle bookTitle) {
+
+    }
+
     //Create a getter to return the list of all book titles in collection
     public ArrayList<BookTitle> getBookTitles(){
         return bookTitles;
@@ -104,6 +111,16 @@ public class LibrarySystem {
     //Create a getter to get the current user in the login session
     public User getCurrentUser() {
         return currentUser;
+    }
+
+    //Create a getter to get the information of book title
+    public BookTitle getSelectedBookTitle() {
+        return null; //Fail condition
+    }
+
+    //Create a getter that will take in a borrower and return the borrowing details
+    public String getBorrowingDetails(Borrower borrower) {
+        return "This is temp message";
     }
 
     public ArrayList<String> getAvailableOperations() {
@@ -151,4 +168,5 @@ public class LibrarySystem {
         //No held title is currently available for this borrower
         return null;
     }
+
 }

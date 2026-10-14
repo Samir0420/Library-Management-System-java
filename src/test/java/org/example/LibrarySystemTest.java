@@ -558,4 +558,60 @@ public class LibrarySystemTest {
         assertEquals("Unavailable", availability);
     }
 
+    //RESP_10_test_1() - System records the borrower's selected book title
+    @Test
+    void RESP_10_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Just grab the first book in librarySystem
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //Select the book title
+        librarySystem.selectBookTitle(bookTitle);
+
+        //Confirm if book has been recorded
+        assertEquals(bookTitle, librarySystem.getSelectedBookTitle()); //Will fail as null
+
+
+    }
+
+    //RESP_10_test_2() - Borrowing details include the selected title and author
+    @Test
+    void RESP_10_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        librarySystem.selectBookTitle(bookTitle);
+
+        //Store the string with all borrowing details with the given borrower
+        String details = librarySystem.getBorrowingDetails(borrower);
+
+        //Confirm if the details contain book title
+        assertTrue(details.contains(bookTitle.getTitle()));
+
+        //Confirm if the details contains author name
+        assertTrue(details.contains(bookTitle.getAuthor())); //Will fail as we are using a temp string mesage
+
+    }
+
+    //RESP_10_test_3() - Borrowing details include availability for the borrower
+    @Test
+    void RESP_10_test_3() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Get borrower and bookTitle info
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        librarySystem.selectBookTitle(bookTitle);
+
+        //Store the borrowing details
+        String details = librarySystem.getBorrowingDetails(borrower);
+
+        //Confirm availability information is included
+        assertTrue(details.contains("Available")); //Will fail as we are using temp message
+    }
+
 }
