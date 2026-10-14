@@ -145,7 +145,8 @@ public class LibrarySystem {
 
     //Create a function to check if a borrower can return a book (Edge case: No books to return)
     public boolean canReturnBook(Borrower borrower) {
-        return borrower.getBorrowedBookCount() == 0;
+        //If borrower has at least 1 book borrowed -> Return true -> Allowed to return
+        return borrower.getBorrowedBookCount() > 0;
     }
 
     public void processReturn(Borrower borrower, BookCopy bookCopy) {
