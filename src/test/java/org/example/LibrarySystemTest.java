@@ -386,7 +386,7 @@ public class LibrarySystemTest {
         int borrowedBookCount = borrower.getBorrowedBookCount();
 
         //New borrower should start with 0 books borrowed
-        assertEquals(0, borrowedBookCount); //Will fail as borrowedBookCount returns -1
+        assertEquals(0, borrowedBookCount);
     }
 
     //RESP_07_test_2() - Borrower with one borrowed book has count of 1
@@ -406,7 +406,7 @@ public class LibrarySystemTest {
         int borrowedBookCount = borrower.getBorrowedBookCount();
 
         //Borrower should now have 1 book borrowed
-        assertEquals(1, borrowedBookCount); //Will fail as count returns -1
+        assertEquals(1, borrowedBookCount);
     }
 
     //RESP_07_test_3() - Borrowed-book count matches the number of borrowed books
@@ -430,7 +430,7 @@ public class LibrarySystemTest {
         int borrowedBookCount = borrower.getBorrowedBookCount();
 
         //Borrower should now have 2 borrowed books
-        assertEquals(2, borrowedBookCount); //Will fail as count returns -1
+        assertEquals(2, borrowedBookCount);
     }
 
 }

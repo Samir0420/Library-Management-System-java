@@ -27,6 +27,6 @@ public class Borrower extends User{
 
     //Create a getter to display the count of books borrowed
     public int getBorrowedBookCount() {
-        return -1; //Test will fail due to this condition
+        return borrowedBooks.size();
     }
 }
