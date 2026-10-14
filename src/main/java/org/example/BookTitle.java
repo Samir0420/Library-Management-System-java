@@ -24,6 +24,11 @@ public class BookTitle {
         bookHoldingQueue = new ArrayList<Borrower>();
     }
 
+    //This function will check when a borrower is allowed to place a hold
+    public boolean canPlaceHold(Borrower borrower) {
+        return false;
+    }
+
     //Create getter to return the list of copies for the given title
     public ArrayList<BookCopy> getCopies() {
         return copies;

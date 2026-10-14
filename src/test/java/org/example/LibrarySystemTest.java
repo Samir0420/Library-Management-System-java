@@ -860,4 +860,91 @@ public class LibrarySystemTest {
         assertEquals(secondBorrower, bookTitle.getBookHoldingQueue().get(0));  //Index shifts to the left by 1 as first borrower was removed
     }
 
+    //RESP_16_test_1() - Borrower can place hold when no copy is available
+    @Test
+    void RESP_16_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //Make the only copy unavailable for test purposes
+        bookTitle.getCopies().get(0).setStatus(BookStatus.CHECKED_OUT);
+
+        //Borrower should be allowed to place a hold when book title is unavailable
+        assertTrue(bookTitle.canPlaceHold(borrower)); //Will fail and method returns false
+    }
+
+    //RESP_16_test_2() - Borrower cannot place hold when a copy is available
+    @Test
+    void RESP_16_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //Starting copy is AVAILABLE -> Should be able to place a hold
+        assertFalse(bookTitle.canPlaceHold(borrower)); //Will pass but logic not created
+    }
+
+    //RESP_16_test_3() - Borrower cannot place duplicate hold
+    @Test
+    void RESP_16_test_3() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //Make book title unavailable
+        bookTitle.getCopies().get(0).setStatus(BookStatus.CHECKED_OUT);
+
+        //Add borrower to the holding queue for the book
+        bookTitle.getBookHoldingQueue().add(borrower);
+
+        //Borrower should not be eligible for another hold as they are already in the queue (Extension of 6a)
+        assertFalse(bookTitle.canPlaceHold(borrower)); //Will pass but logic not created
+    }
+
+    //RESP_16_test_4() - Borrower cannot hold a title they already have checked out
+    @Test
+    void RESP_16_test_4() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab borrower information and book title/copy
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookCopy bookCopy = bookTitle.getCopies().get(0);
+
+        //Borrower already has this copy checked out update status
+        bookCopy.setStatus(BookStatus.CHECKED_OUT);
+        //Update borrower to have that bookCopy
+        borrower.addBorrowedBook(bookCopy);
+
+        //Borrower should not be allowed to place a hold on the same title if they are the one borrowing the book
+        assertFalse(bookTitle.canPlaceHold(borrower)); //Will pass but logic not created
+    }
+
+    //RESP_16_test_5() - Borrower at 3-book limit may still place a hold
+    @Test
+    void RESP_16_test_5() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab borrower
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+
+        //Give borrower three different books
+        borrower.addBorrowedBook(librarySystem.getBookTitles().get(0).getCopies().get(0));
+        borrower.addBorrowedBook(librarySystem.getBookTitles().get(1).getCopies().get(0));
+        borrower.addBorrowedBook(librarySystem.getBookTitles().get(2).getCopies().get(0));
+
+        //Use a different book title for the hold
+        BookTitle holdTitle = librarySystem.getBookTitles().get(3);
+
+        //Make this 4th book unavailable -> Someone has already borrowed it
+        holdTitle.getCopies().get(0).setStatus(BookStatus.CHECKED_OUT);
+
+        //Borrower may still place a hold even though they already have 3 books
+        assertTrue(holdTitle.canPlaceHold(borrower)); //Will fail as method returns true
+    }
+
 }
