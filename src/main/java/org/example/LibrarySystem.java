@@ -124,7 +124,8 @@ public class LibrarySystem {
 
     //Create a function that takes in a borrower and sees if they are eligible to borrow the book or not
     public boolean canBorrowSelectedBook(Borrower borrower) {
-        return borrower.getBorrowedBookCount() >= 3; //Condition to fail tests
+        //Use the borrower's existing borrowing-limit check implemented previously
+        return borrower.canBorrowBook();
     }
 
     //Create a getter to get transactions array for all borrowed books
