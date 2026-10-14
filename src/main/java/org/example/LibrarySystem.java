@@ -172,6 +172,11 @@ public class LibrarySystem {
         return borrower.getBorrowedBooks();
     }
 
+    //Create a getter that returns the next available Borrower once the book has been returnined
+    public Borrower getNextBorrowerForAvailableBook(BookTitle bookTitle) {
+        return new Borrower("blablahuser", "blahblahpass"); //The credentials of the next borrower are incorrect
+    }
+
     public String getBorrowingConfirmation(Borrower borrower, BookCopy bookCopy) {
         //Check that the borrower has this book copy
         boolean borrowerHasBook = borrower.getBorrowedBooks().contains(bookCopy);

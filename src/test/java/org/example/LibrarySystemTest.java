@@ -1123,4 +1123,77 @@ public class LibrarySystemTest {
         assertEquals(BookStatus.AVAILABLE, bookCopy.getStatus()); //Will fail as book not returned and status not changed
     }
 
+    //RESP_22_test_1() - First borrower in hold queue receives availability
+    @Test
+    void RESP_22_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookCopy bookCopy = bookTitle.getCopies().get(0);
+
+        Borrower firstBorrower = librarySystem.getBorrowers().get(0);
+
+        //Book was previously checked out
+        bookCopy.setStatus(BookStatus.CHECKED_OUT);
+
+        //Borrower places a hold while the title is unavailable
+        bookTitle.placeHold(firstBorrower);
+
+        //Book is returned and becomes available
+        bookCopy.setStatus(BookStatus.AVAILABLE);
+
+        //Check who the next borrower is for the book that got passed
+        Borrower nextBorrower = librarySystem.getNextBorrowerForAvailableBook(bookTitle);
+
+        //See if the next borrower in queue for the book matches with selected borrower
+        assertEquals(firstBorrower, nextBorrower); //Will fail as test credentials used
+    }
+
+    //RESP_22_test_2() - First borrower is selected when multiple borrowers are waiting
+    @Test
+    void RESP_22_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookCopy bookCopy = bookTitle.getCopies().get(0);
+
+        //Create a scenario with two borrowers waiting
+        Borrower firstBorrower = librarySystem.getBorrowers().get(0);
+        Borrower secondBorrower = librarySystem.getBorrowers().get(1);
+
+        //Make the title unavailable so holds can be placed
+        bookCopy.setStatus(BookStatus.CHECKED_OUT);
+
+        //Place borrowers into the hold queue in order
+        bookTitle.placeHold(firstBorrower);
+        bookTitle.placeHold(secondBorrower);
+
+        //Returned book becomes available
+        bookCopy.setStatus(BookStatus.AVAILABLE);
+
+        //Use method to determine who is next in line to borrow the book
+        Borrower nextBorrower = librarySystem.getNextBorrowerForAvailableBook(bookTitle);
+
+        //Make sure the firstBorrower is also the same person waiting for the book
+        assertEquals(firstBorrower, nextBorrower); //Will fail as test credentials used
+    }
+
+    //RESP_22_test_3() - No hold queue means there is no next borrower
+    @Test
+    void RESP_22_test_3() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookCopy bookCopy = bookTitle.getCopies().get(0);
+
+        //Book is available but nobody is waiting on hold
+        bookCopy.setStatus(BookStatus.AVAILABLE);
+
+        //Look for who the next borrower is -> Should be no one as queue is empty
+        Borrower nextBorrower = librarySystem.getNextBorrowerForAvailableBook(bookTitle);
+
+        //There should be no borrower waiting for this book
+        assertNull(nextBorrower); //Will fail as we use test credentials
+    }
+
 }
