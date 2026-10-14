@@ -115,7 +115,13 @@ public class LibrarySystem {
 
     //Create a function that takes records the notification for book holds when a book title has been passed in
     public void recordHoldNotification(BookTitle bookTitle) {
-        holdNotification.add(new Borrower("blahblahtemp", "blahblahpass")); //Pass incorrect credentials to make tests fail
+        //Find the first borrower waiting for this available title
+        Borrower borrower = getNextBorrowerForAvailableBook(bookTitle);
+
+        //Only record a notification if a borrower is actually waiting
+        if (borrower != null) {
+            holdNotification.add(borrower);
+        }
     }
 
     public void updateBorrowStatusAfterTransaction(Borrower borrower, BookCopy bookCopy) {
