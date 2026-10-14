@@ -815,4 +815,49 @@ public class LibrarySystemTest {
         assertEquals(BookStatus.CHECKED_OUT, bookCopy.getStatus()); //Will fail as book status was not changed. Shows AVAILABLE still
     }
 
+    //RESP_15_test_1() - Borrower is removed from hold queue after borrowing book. Name should not be there
+    @Test
+    void RESP_15_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab borrowe and book info
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //Add borrower to the hold queue
+        bookTitle.getBookHoldingQueue().add(borrower);
+
+        //Remove borrower after successful borrowing
+        librarySystem.removeBorrowerFromHoldQueue(borrower, bookTitle);
+
+        //Confirm the borrower was removed from the queue
+        assertFalse(bookTitle.getBookHoldingQueue().contains(borrower)); //Will fail as borrower was not removed -> Returning true
+    }
+
+    //RESP_15_test_2() - Next borrower becomes first after current borrower is removed
+    @Test
+    void RESP_15_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab two borrowe information (Used to show that second borrower moved up in queue
+        Borrower firstBorrower = librarySystem.getBorrowers().get(0);
+        Borrower secondBorrower = librarySystem.getBorrowers().get(1);
+
+        //Grab book info
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //Add two borrowers to the hold queue
+        bookTitle.getBookHoldingQueue().add(firstBorrower);
+        bookTitle.getBookHoldingQueue().add(secondBorrower);
+
+        //First borrower successfully borrows the title so remove borrower
+        librarySystem.removeBorrowerFromHoldQueue(firstBorrower, bookTitle);
+
+        //Confirm only one borrower remains
+        assertEquals(1, bookTitle.getBookHoldingQueue().size()); //Will fail as firstBorrower was not removed
+
+        //Confirm the second borrower is now first in the queue
+        assertEquals(secondBorrower, bookTitle.getBookHoldingQueue().get(0)); //Will fail as firstBorrower was not removed
+    }
+
 }

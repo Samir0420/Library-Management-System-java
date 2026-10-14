@@ -117,6 +117,11 @@ public class LibrarySystem {
         bookCopy.setStatus(BookStatus.CHECKED_OUT);
     }
 
+    public void removeBorrowerFromHoldQueue(Borrower borrower, BookTitle bookTitle) {
+
+        //Keep empty to fail test as borrower won't be removed
+    }
+
     //Create a getter to get transactions array for all borrowed books
     public ArrayList<BorrowTransaction> getBorrowTransactions() {
         return borrowTransactions;
