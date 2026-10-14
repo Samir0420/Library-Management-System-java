@@ -618,4 +618,56 @@ public class LibrarySystemTest {
         assertTrue(details.contains("Available"));
     }
 
+    //RESP_11_test_1() - Check if borrower with 0 books can borrow another book
+    @Test
+    void RESP_11_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab the first borrower. When initialized their borrowedBooks array will be empty
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+
+        //New borrower has 0 borrowed books and should be eligible to borrow
+        assertTrue(borrower.canBorrowBook()); //Will fail due to incorrect condition set
+    }
+
+    //RESP_11_test_2() - Check if borrower with 2 books can still borrow another book
+    @Test
+    void RESP_11_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+
+        //Grab two different book copies from collection
+        BookCopy firstBookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+        BookCopy secondBookCopy = librarySystem.getBookTitles().get(1).getCopies().get(0);
+
+        //Give the borrower two books by adding to their array
+        borrower.addBorrowedBook(firstBookCopy);
+        borrower.addBorrowedBook(secondBookCopy);
+
+        //Borrower is below the limit of 3
+        assertTrue(borrower.canBorrowBook()); //Will fail due to set condition
+    }
+
+    //RESP_11_test_3() - Check if borrower with 3 books is stopped from borrowing more (Hits limit)
+    @Test
+    void RESP_11_test_3() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+
+        //This time grab 3 books and add them to borrower list (Should now hit limit)
+        BookCopy firstBookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+        BookCopy secondBookCopy = librarySystem.getBookTitles().get(1).getCopies().get(0);
+        BookCopy thirdBookCopy = librarySystem.getBookTitles().get(2).getCopies().get(0);
+
+        //Give the borrower three books
+        borrower.addBorrowedBook(firstBookCopy);
+        borrower.addBorrowedBook(secondBookCopy);
+        borrower.addBorrowedBook(thirdBookCopy);
+
+        //Borrower has reached the borrowing limit
+        assertFalse(borrower.canBorrowBook()); //Will fail due to set condition. Returns true as it matched >= 3 but assertFalse expects false as borrower has hit the limit
+    }
+
 }
