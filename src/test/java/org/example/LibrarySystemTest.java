@@ -681,7 +681,7 @@ public class LibrarySystemTest {
         BookCopy expectedBookCopy = bookTitle.getCopies().get(0);
 
         //Ask the title to select an available copy
-        BookCopy selectedBookCopy = bookTitle.getAvailableCopy(); //Will fail as for the given book title there is no copy number with -1
+        BookCopy selectedBookCopy = bookTitle.getAvailableCopy(); //Will find the first available copy for selected book title
 
         //Confirm the correct available copy was selected
         assertEquals(expectedBookCopy, selectedBookCopy);
@@ -705,7 +705,7 @@ public class LibrarySystemTest {
         bookTitle.getCopies().add(availableBookCopy);
 
         //Select an available copy
-        BookCopy selectedBookCopy = bookTitle.getAvailableCopy(); //Will fail as -1 will be returned and not the new copy created
+        BookCopy selectedBookCopy = bookTitle.getAvailableCopy(); //Will loop through all copies and find the next copy with status AVAILABLE
 
         //Confirm the available copy was selected
         assertEquals(availableBookCopy, selectedBookCopy);
@@ -724,7 +724,7 @@ public class LibrarySystemTest {
         BookCopy selectedBookCopy = bookTitle.getAvailableCopy();
 
         //No available physical copy should be selected
-        assertNull(selectedBookCopy); //Will fail. Should return null if no copy available but will return -1
+        assertNull(selectedBookCopy); //Will now return null
     }
 
 }

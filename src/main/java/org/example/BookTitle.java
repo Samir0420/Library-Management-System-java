@@ -45,8 +45,17 @@ public class BookTitle {
     }
 
     public BookCopy getAvailableCopy() {
-        //Return book copy
-        return new BookCopy(-1); //Method will compile but not return one of the actual copies belonging to the title
+        //Loop through every physical copy of this book title
+        for (BookCopy bookCopy : copies) {
+
+            //Return the first copy that is currently available
+            if (bookCopy.getStatus() == BookStatus.AVAILABLE) {
+                return bookCopy;
+            }
+        }
+
+        //If no copies are available, return null
+        return null;
     }
 
     //Create a getter that will check the book availability for given borrower
