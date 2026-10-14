@@ -993,7 +993,7 @@ public class LibrarySystemTest {
         borrower.addBorrowedBook(librarySystem.getBookTitles().get(2).getCopies().get(0));
 
         //Borrower has reached the maximum limit -> Should return false
-        assertFalse(librarySystem.canBorrowSelectedBook(borrower)); //Test will fail as the method wants >=3 books which will return true for this test
+        assertFalse(librarySystem.canBorrowSelectedBook(borrower));
     }
 
     //RESP_18_test_2() - Borrower with fewer than 3 books is allowed
@@ -1008,7 +1008,42 @@ public class LibrarySystemTest {
         borrower.addBorrowedBook(librarySystem.getBookTitles().get(1).getCopies().get(0));
 
         //Borrower is still below the maximum limit -> Should be allowed to borrow the book
-        assertTrue(librarySystem.canBorrowSelectedBook(borrower)); //Test will fail as method wants >= 3 but the count is 2
+        assertTrue(librarySystem.canBorrowSelectedBook(borrower));
+    }
+
+    //RESP_19_test_1() - Successfully borrowing book results in confirmation
+    @Test
+    void RESP_19_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab borrower and book info
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+
+        //Complete the borrowing update
+        librarySystem.updateBorrowStatusAfterTransaction(borrower, bookCopy);
+
+        //Store the confirmation message
+        String confirmation = librarySystem.getBorrowingConfirmation(borrower, bookCopy);
+
+        //Confirm successful borrowing message is provided
+        assertEquals("Borrowing successful", confirmation); //Will fail as messages don't match
+    }
+
+    //RESP_19_test_2() - Unsuccessful/incomplete borrowing provides no confirmation
+    @Test
+    void RESP_19_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab borrower and book info
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+
+        //Grab the confirmation message -> Results in error
+        String confirmation = librarySystem.getBorrowingConfirmation(borrower, bookCopy);
+
+        //Error confirmation should be thrown
+        assertEquals("Error borrowing book", confirmation); //Will fail as messages don't match
     }
 
 }

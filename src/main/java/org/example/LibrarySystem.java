@@ -158,6 +158,11 @@ public class LibrarySystem {
         return selectedBookTitle;
     }
 
+    public String getBorrowingConfirmation(Borrower borrower, BookCopy bookCopy) {
+        //Add an incorrect message which will initially fail our tests
+        return "Temp confirmation message blah blah";
+    }
+
     //Create a getter that will take in a borrower and return the borrowing details
     public String getBorrowingDetails(Borrower borrower) {
 
