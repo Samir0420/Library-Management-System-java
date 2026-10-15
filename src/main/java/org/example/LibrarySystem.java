@@ -163,7 +163,13 @@ public class LibrarySystem {
 
     //Create a function that removed the bookCopy after confirming if it can be removed
     public void removeBookCopy(BookTitle bookTitle, BookCopy bookCopy) {
+        //Remove the selected physical copy from the title
+        bookTitle.getCopies().remove(bookCopy);
 
+        //If there are no copies left, remove the entire title from bookTitles array
+        if (bookTitle.getCopies().isEmpty()) {
+            bookTitles.remove(bookTitle);
+        }
     }
 
     public void processReturn(Borrower borrower, BookCopy bookCopy) {

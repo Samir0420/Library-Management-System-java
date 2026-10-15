@@ -1524,7 +1524,7 @@ public class LibrarySystemTest {
         ArrayList<BookTitle> removalBookTitles = librarySystem.getBookTitlesForRemoval();
 
         //The removal list should contain all titles in the library
-        assertEquals(librarySystem.getBookTitles().size(), removalBookTitles.size()); //Will fail as we return blank array
+        assertEquals(librarySystem.getBookTitles().size(), removalBookTitles.size());
 
         //Confirm every title is included. Loop through each book title and make sure it is within removalBookTitles array
         for (BookTitle bookTitle : librarySystem.getBookTitles()) {
@@ -1566,7 +1566,7 @@ public class LibrarySystemTest {
         BookCopy bookCopy = bookTitle.getCopies().get(0);
 
         //Book already starts as Available and there is no hold queue when intiialized -> Check if it can be removed
-        assertTrue(librarySystem.canRemoveBookCopy(bookTitle, bookCopy)); //Will fail as we have opposite conditions in place
+        assertTrue(librarySystem.canRemoveBookCopy(bookTitle, bookCopy));
     }
 
     //RESP_31_test_2() - Checked out copy cannot be removed
@@ -1582,7 +1582,7 @@ public class LibrarySystemTest {
         bookCopy.setStatus(BookStatus.CHECKED_OUT);
 
         //Checked out copies cannot be removed -> Return false as cannot be removed
-        assertFalse(librarySystem.canRemoveBookCopy(bookTitle, bookCopy)); //Will fail as we have opposite conditions in place
+        assertFalse(librarySystem.canRemoveBookCopy(bookTitle, bookCopy));
     }
 
     //RESP_31_test_3() - Copy cannot be removed when title has an active hold queue
@@ -1606,7 +1606,7 @@ public class LibrarySystemTest {
 
         //Even though the copy is Available,
         //the active hold queue prevents removal
-        assertFalse(librarySystem.canRemoveBookCopy(bookTitle, bookCopy)); //Will fail as opposite conditions are in place
+        assertFalse(librarySystem.canRemoveBookCopy(bookTitle, bookCopy));
     }
 
     //RESP_32_test_1() - Removing one of multiple copies keeps the title
@@ -1626,10 +1626,10 @@ public class LibrarySystemTest {
         librarySystem.removeBookCopy(bookTitle, secondCopy);
 
         //The selected copy should be removed -> Should not exist
-        assertFalse(bookTitle.getCopies().contains(secondCopy)); //Will fail as removeBooKCopy does not work
+        assertFalse(bookTitle.getCopies().contains(secondCopy));
 
         //One copy should still remain
-        assertEquals(1, bookTitle.getCopies().size()); //Will fail as 2 are shown
+        assertEquals(1, bookTitle.getCopies().size());
 
         //The BookTitle itself should still exist. Only removed a copy (Extra check)
         assertTrue(librarySystem.getBookTitles().contains(bookTitle));
@@ -1651,7 +1651,7 @@ public class LibrarySystemTest {
         int originalTitleCount = librarySystem.getBookTitles().size();
 
         //Remove the only physical copy of this title
-        librarySystem.removeBookCopy(bookTitle, onlyCopy); //Will fail as logic not implemented. Book title will still exist
+        librarySystem.removeBookCopy(bookTitle, onlyCopy);
 
         //The physical copy should be removed
         assertEquals(0, bookTitle.getCopies().size());
