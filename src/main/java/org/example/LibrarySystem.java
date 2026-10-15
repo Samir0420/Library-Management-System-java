@@ -182,9 +182,17 @@ public class LibrarySystem {
 
     //Create a function that will take in title, author, and copy number and create a book title in library system
     public BookTitle createNewBookTitle(String title, String author, int copyNumber) {
-        //Create a nre book title will given info
-        return new BookTitle("blah title", "blah author", -1); //Create a fake book with fake detail to fail the tests
-    }
+
+            //Create the new book title with the given information
+            BookTitle newBookTitle = new BookTitle(title, author, copyNumber);
+
+            //Add the new title to the library collection
+            bookTitles.add(newBookTitle);
+
+            //Return the newly created title
+            return newBookTitle;
+
+        }
 
     //Create a getter to get transactions array for all borrowed books
     public ArrayList<BorrowTransaction> getBorrowTransactions() {
