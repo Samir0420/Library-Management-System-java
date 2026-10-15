@@ -1448,7 +1448,7 @@ public class LibrarySystemTest {
 
         //For given title get the number of copies that exist
         int originalCopyCount = bookTitle.getCopies().size();
-        BookCopy newBookCopy = librarySystem.addCopyToExistingTitle(bookTitle, 22); //Will fail as method doesn't work
+        BookCopy newBookCopy = librarySystem.addCopyToExistingTitle(bookTitle, 22);
 
         //Existing title should now contain one additional copy
         assertEquals(originalCopyCount + 1, bookTitle.getCopies().size());
@@ -1464,7 +1464,7 @@ public class LibrarySystemTest {
 
         BookTitle bookTitle = librarySystem.getBookTitles().get(0);
 
-        BookCopy newBookCopy = librarySystem.addCopyToExistingTitle(bookTitle, 22); //Will fail
+        BookCopy newBookCopy = librarySystem.addCopyToExistingTitle(bookTitle, 22);
 
         //New copy should use the entered copy number
         assertEquals(22, newBookCopy.getCopyNumber());
@@ -1479,7 +1479,7 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Copy number 1 already exists in the initialized library
-        assertTrue(librarySystem.isCopyNumberUnique(22)); //Unqiue //Will fail as always returns false
+        assertTrue(librarySystem.isCopyNumberUnique(22)); //Unqiue
 
         assertFalse(librarySystem.isCopyNumberUnique(1)); //Not unique
     }
@@ -1513,6 +1513,47 @@ public class LibrarySystemTest {
 
         //Check if null
         assertNull(confirmation);
+    }
+
+    //RESP_30_test_1() - System provides all book titles for removal
+    @Test
+    void RESP_30_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Call getter and store all book titles for removal
+        ArrayList<BookTitle> removalBookTitles = librarySystem.getBookTitlesForRemoval();
+
+        //The removal list should contain all titles in the library
+        assertEquals(librarySystem.getBookTitles().size(), removalBookTitles.size()); //Will fail as we return blank array
+
+        //Confirm every title is included. Loop through each book title and make sure it is within removalBookTitles array
+        for (BookTitle bookTitle : librarySystem.getBookTitles()) {
+            assertTrue(removalBookTitles.contains(bookTitle));
+        }
+    }
+
+    //RESP_30_test_2() - Librarian can access all physical copies for a title
+    @Test
+    void RESP_30_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab the first book for this scenario
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //Add another physical copy to this existing title
+        BookCopy secondCopy = librarySystem.addCopyToExistingTitle(bookTitle, 22);
+
+        //Get a list of all titles that need to be removed
+        ArrayList<BookTitle> removalBookTitles = librarySystem.getBookTitlesForRemoval();
+
+        //Find the title in the removal list
+        assertTrue(removalBookTitles.contains(bookTitle));
+
+        //The title should contain both physical copies
+        //Verify size
+        assertEquals(2, bookTitle.getCopies().size());
+        //Verify the copy is the same one that was added
+        assertTrue(bookTitle.getCopies().contains(secondCopy));
     }
 
 

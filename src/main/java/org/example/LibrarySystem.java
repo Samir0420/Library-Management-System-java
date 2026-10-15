@@ -343,6 +343,13 @@ public class LibrarySystem {
         return null;
     }
 
+    //Create a getter that will return all the book titles available so librarian can select what to remove
+    public ArrayList<BookTitle> getBookTitlesForRemoval() {
+
+        //Return the array of all book titles
+        return new ArrayList<BookTitle>(); //Return a blank array to make tests fail
+    }
+
 
     //Create a getter that will take in a borrower and return the borrowing details
     public String getBorrowingDetails(Borrower borrower) {
