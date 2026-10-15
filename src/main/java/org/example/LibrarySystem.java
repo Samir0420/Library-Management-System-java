@@ -242,6 +242,11 @@ public class LibrarySystem {
         return "Error borrowing book";
     }
 
+    //Create a getter that displays a successful message for when a borrowed book has been returned
+    public String getReturnConfirmation(Borrower borrower, BookCopy bookCopy) {
+        return "blah blah book returned";
+    }
+
     //Create a getter that will take in a borrower and return the borrowing details
     public String getBorrowingDetails(Borrower borrower) {
 

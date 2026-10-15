@@ -1281,7 +1281,7 @@ public class LibrarySystemTest {
         Borrower borrower = librarySystem.getBorrowers().get(0);
 
         //Borrower starts with no borrowed books -> No cannot return book -> Return false
-        assertFalse(librarySystem.canReturnBook(borrower)); //Will fail as we have intentionally made it so it fails
+        assertFalse(librarySystem.canReturnBook(borrower));
     }
 
     //RESP_24_test_2() - Borrower with a borrowed book can continue with return
@@ -1298,7 +1298,49 @@ public class LibrarySystemTest {
         bookCopy.setStatus(BookStatus.CHECKED_OUT);
 
         //Borrower should be allowed to return a book as count is at least 1
-        assertTrue(librarySystem.canReturnBook(borrower)); //Will fail as we have rigged the test
+        assertTrue(librarySystem.canReturnBook(borrower));
+    }
+
+    //RESP_25_test_1() - Successful return provides confirmation
+    @Test
+    void RESP_25_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Get the borrower and bookCopy info
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+
+        //Set up the book as currently borrowed
+        borrower.addBorrowedBook(bookCopy);
+        bookCopy.setStatus(BookStatus.CHECKED_OUT);
+
+        //Process the return
+        librarySystem.processReturn(borrower, bookCopy);
+
+        //Store the confirmation message
+        String confirmation = librarySystem.getReturnConfirmation(borrower, bookCopy);
+
+        //Successful return should provide confirmation message
+        assertEquals("Return successful", confirmation); //Will fail as message does not match
+    }
+
+    //RESP_25_test_2() - No completed return means no confirmation
+    @Test
+    void RESP_25_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+
+        //Set up the book as currently borrowed
+        borrower.addBorrowedBook(bookCopy);
+        bookCopy.setStatus(BookStatus.CHECKED_OUT);
+
+        //Do not process the return
+        String confirmation = librarySystem.getReturnConfirmation(borrower, bookCopy);
+
+        //No return confirmation should be provided -> Sends null
+        assertNull(confirmation); //Will fail as we have a temp message that returns
     }
 
 }
