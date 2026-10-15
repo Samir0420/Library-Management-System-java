@@ -160,13 +160,24 @@ public class LibrarySystem {
     //Provide a title and return the book with its title, author and copyNumber
     public BookTitle findBookTitle(String title) {
 
-        //Return the book information
-        return new BookTitle("Temp title", "Temp author", -1); //Will fail as these are temp values
+        //Look through all book titles in the library
+        for (BookTitle bookTitle : bookTitles) {
+
+            //If the title matches, return the existing BookTitle
+            if (bookTitle.getTitle().equals(title)) {
+                return bookTitle;
+            }
+        }
+
+        //No matching title was found
+        return null;
     }
 
     //Create a function that checks if a copy can be added to a bookTitle
     public boolean canAddCopyToTitle(BookTitle bookTitle) {
-        return !bookTitle.getBookHoldingQueue().isEmpty(); //Made it so queue is not empty -> Fails the tests
+
+        //A new copy can only be added if there is no active hold queue. Check if holding queue is empty for booktitle
+        return bookTitle.getBookHoldingQueue().isEmpty();
     }
 
     //Create a getter to get transactions array for all borrowed books

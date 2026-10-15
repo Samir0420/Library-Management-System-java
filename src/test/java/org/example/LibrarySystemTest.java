@@ -1353,7 +1353,7 @@ public class LibrarySystemTest {
         String author = "J.R.R. Tolkien";
         int copyNumber = 21;
 
-        BookTitle foundBookTitle = librarySystem.findBookTitle(title); //Will fail as book title does not exist
+        BookTitle foundBookTitle = librarySystem.findBookTitle(title);
 
         //This title is not currently in the library
         assertNull(foundBookTitle); //Will fail as a temp book info will be returned
@@ -1373,7 +1373,7 @@ public class LibrarySystemTest {
         BookTitle foundBookTitle = librarySystem.findBookTitle(title);
 
         //The system should find the existing title and should match
-        assertEquals(expectedBookTitle, foundBookTitle);    //Will fail as our method returns temp creds
+        assertEquals(expectedBookTitle, foundBookTitle);
     }
 
     //RESP_26_test_3() - Existing title with active hold queue. So cannot add another cop
@@ -1392,7 +1392,7 @@ public class LibrarySystemTest {
         bookTitle.placeHold(borrower);
 
         //Existing title with an active hold queue cannot receive another copy -> Return false
-        assertFalse(librarySystem.canAddCopyToTitle(bookTitle)); //Will fail as we have forced the queue to be empty
+        assertFalse(librarySystem.canAddCopyToTitle(bookTitle));
     }
 
 
