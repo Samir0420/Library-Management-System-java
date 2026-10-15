@@ -1609,5 +1609,58 @@ public class LibrarySystemTest {
         assertFalse(librarySystem.canRemoveBookCopy(bookTitle, bookCopy)); //Will fail as opposite conditions are in place
     }
 
+    //RESP_32_test_1() - Removing one of multiple copies keeps the title
+    @Test
+    void RESP_32_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab a book title
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        //Add another copy for that bookTitle
+        BookCopy secondCopy = librarySystem.addCopyToExistingTitle(bookTitle, 22);
+
+        //Grab size of all bookTitles
+        int originalTitleCount = librarySystem.getBookTitles().size();
+
+        //Remove the newly added copy
+        librarySystem.removeBookCopy(bookTitle, secondCopy);
+
+        //The selected copy should be removed -> Should not exist
+        assertFalse(bookTitle.getCopies().contains(secondCopy)); //Will fail as removeBooKCopy does not work
+
+        //One copy should still remain
+        assertEquals(1, bookTitle.getCopies().size()); //Will fail as 2 are shown
+
+        //The BookTitle itself should still exist. Only removed a copy (Extra check)
+        assertTrue(librarySystem.getBookTitles().contains(bookTitle));
+
+        //The number of titles should not change. Only removed a copy (Extra check)
+        assertEquals(originalTitleCount, librarySystem.getBookTitles().size());
+    }
+
+    //RESP_32_test_2() - Removing the last copy also removes the BookTitle
+    @Test
+    void RESP_32_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab the book title and the copy associated. Initially should be only 1
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookCopy onlyCopy = bookTitle.getCopies().get(0);
+
+        //Grab size of title as nothing new was added. Each book title has 1 copy
+        int originalTitleCount = librarySystem.getBookTitles().size();
+
+        //Remove the only physical copy of this title
+        librarySystem.removeBookCopy(bookTitle, onlyCopy); //Will fail as logic not implemented. Book title will still exist
+
+        //The physical copy should be removed
+        assertEquals(0, bookTitle.getCopies().size());
+
+        //Since no copies remain, the title should also be removed from library list
+        assertFalse(librarySystem.getBookTitles().contains(bookTitle));
+
+        //The library should now have one fewer title
+        assertEquals(originalTitleCount - 1, librarySystem.getBookTitles().size());
+    }
 
 }

@@ -161,6 +161,11 @@ public class LibrarySystem {
         return bookIsAvailable && noActiveHolds;
     }
 
+    //Create a function that removed the bookCopy after confirming if it can be removed
+    public void removeBookCopy(BookTitle bookTitle, BookCopy bookCopy) {
+
+    }
+
     public void processReturn(Borrower borrower, BookCopy bookCopy) {
         //Remove the returned book from the borrower's borrowed books
         borrower.getBorrowedBooks().remove(bookCopy);
