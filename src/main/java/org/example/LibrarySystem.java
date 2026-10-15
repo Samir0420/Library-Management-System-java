@@ -196,12 +196,39 @@ public class LibrarySystem {
 
     //Create a function that adds a new copy of an existing book from the library system
     public BookCopy addCopyToExistingTitle(BookTitle bookTitle, int copyNumber) {
-        return new BookCopy(-1); //Will fail the test as invalid copyNumber
+        //Do not add the copy if the number is already being used
+        if (!isCopyNumberUnique(copyNumber)) {
+            return null;
+        }
+
+        //Create the new physical copy
+        BookCopy newBookCopy = new BookCopy(copyNumber);
+
+        //Add the copy to the existing title
+        bookTitle.getCopies().add(newBookCopy);
+
+        //Return the newly added copy
+        return newBookCopy;
+
     }
 
     //Check if the copyNumber provided already exists or not
     public boolean isCopyNumberUnique(int copyNumber) {
-        return false; //By default say not unique
+        //Check every title in the library
+        for (BookTitle bookTitle : bookTitles) {
+
+            //Check every physical copy under that title
+            for (BookCopy bookCopy : bookTitle.getCopies()) {
+
+                //If this copy number already exists, it is not unique
+                if (bookCopy.getCopyNumber() == copyNumber) {
+                    return false;
+                }
+            }
+        }
+
+        //No matching copy number was found
+        return true;
     }
 
     //Create a getter to get transactions array for all borrowed books
