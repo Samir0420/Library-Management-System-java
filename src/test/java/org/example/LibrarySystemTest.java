@@ -1349,8 +1349,8 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Book information entered by librarian
-        String title = "The Hobbit";
-        String author = "J.R.R. Tolkien";
+        String title = "The Unhoneymooners";
+        String author = "Christina Lauren";
         int copyNumber = 21;
 
         BookTitle foundBookTitle = librarySystem.findBookTitle(title);
@@ -1403,7 +1403,7 @@ public class LibrarySystemTest {
         //Get the size of the library -> Used to verify if size has grown
         int originalSize = librarySystem.getBookTitles().size();
 
-        BookTitle newBookTitle = librarySystem.createNewBookTitle("The Hobbit", "J.R.R. Tolkien", 22);
+        BookTitle newBookTitle = librarySystem.createNewBookTitle("The Unhoneymooners", "Christina Lauren", 22);
 
         //The library should now contain one additional book title
         assertEquals(originalSize + 1, librarySystem.getBookTitles().size());
@@ -1417,11 +1417,11 @@ public class LibrarySystemTest {
     void RESP_27_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        BookTitle newBookTitle = librarySystem.createNewBookTitle("The Hobbit", "J.R.R. Tolkien", 22);
+        BookTitle newBookTitle = librarySystem.createNewBookTitle("The Unhoneymooners", "Christina Lauren", 22);
 
         //Confirm the book information icluding title, author and number were stored correctly
-        assertEquals("The Hobbit", newBookTitle.getTitle());
-        assertEquals("J.R.R. Tolkien", newBookTitle.getAuthor());
+        assertEquals("The Unhoneymooners", newBookTitle.getTitle());
+        assertEquals("Christina Lauren", newBookTitle.getAuthor());
     }
 
     //RESP_27_test_3() - New title contains correct copy number and status is set to AVAILABLE
@@ -1429,7 +1429,7 @@ public class LibrarySystemTest {
     void RESP_27_test_3() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        BookTitle newBookTitle = librarySystem.createNewBookTitle("The Hobbit", "J.R.R. Tolkien", 22);
+        BookTitle newBookTitle = librarySystem.createNewBookTitle("The Unhoneymooners", "Christina Lauren", 22);
         BookCopy bookCopy = newBookTitle.getCopies().getFirst();
 
         //Confirm the entered copy number is stored
