@@ -192,7 +192,17 @@ public class LibrarySystem {
             //Return the newly created title
             return newBookTitle;
 
-        }
+    }
+
+    //Create a function that adds a new copy of an existing book from the library system
+    public BookCopy addCopyToExistingTitle(BookTitle bookTitle, int copyNumber) {
+        return new BookCopy(-1); //Will fail the test as invalid copyNumber
+    }
+
+    //Check if the copyNumber provided already exists or not
+    public boolean isCopyNumberUnique(int copyNumber) {
+        return false; //By default say not unique
+    }
 
     //Create a getter to get transactions array for all borrowed books
     public ArrayList<BorrowTransaction> getBorrowTransactions() {

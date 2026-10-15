@@ -1439,5 +1439,50 @@ public class LibrarySystemTest {
         assertEquals(BookStatus.AVAILABLE, bookCopy.getStatus());
     }
 
+    //RESP_28_test_1() - New physical copy is added to existing title
+    @Test
+    void RESP_28_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        //For given title get the number of copies that exist
+        int originalCopyCount = bookTitle.getCopies().size();
+        BookCopy newBookCopy = librarySystem.addCopyToExistingTitle(bookTitle, 22); //Will fail as method doesn't work
+
+        //Existing title should now contain one additional copy
+        assertEquals(originalCopyCount + 1, bookTitle.getCopies().size());
+
+        //The new copy should belong to this title
+        assertTrue(bookTitle.getCopies().contains(newBookCopy));
+    }
+
+    //RESP_28_test_2() - New copy stores entered copy number and status is AVAILABLE
+    @Test
+    void RESP_28_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+
+        BookCopy newBookCopy = librarySystem.addCopyToExistingTitle(bookTitle, 22); //Will fail
+
+        //New copy should use the entered copy number
+        assertEquals(22, newBookCopy.getCopyNumber());
+
+        //A newly added copy must start as Available
+        assertEquals(BookStatus.AVAILABLE, newBookCopy.getStatus());
+    }
+
+    //RESP_28_test_3() - Duplicate copy number cannot be used
+    @Test
+    void RESP_28_test_3() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Copy number 1 already exists in the initialized library
+        assertTrue(librarySystem.isCopyNumberUnique(22)); //Unqiue //Will fail as always returns false
+
+        assertFalse(librarySystem.isCopyNumberUnique(1)); //Not unique
+    }
+
 
 }
