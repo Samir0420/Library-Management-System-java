@@ -1556,5 +1556,58 @@ public class LibrarySystemTest {
         assertTrue(bookTitle.getCopies().contains(secondCopy));
     }
 
+    //RESP_31_test_1() - AVAILABLE copy with no hold queue can be removed
+    @Test
+    void RESP_31_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab book and bookCopy info
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookCopy bookCopy = bookTitle.getCopies().get(0);
+
+        //Book already starts as Available and there is no hold queue when intiialized -> Check if it can be removed
+        assertTrue(librarySystem.canRemoveBookCopy(bookTitle, bookCopy)); //Will fail as we have opposite conditions in place
+    }
+
+    //RESP_31_test_2() - Checked out copy cannot be removed
+    @Test
+    void RESP_31_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab book and bookCopy info
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookCopy bookCopy = bookTitle.getCopies().get(0);
+
+        //Make the copy checked out -> Should not be allowed to remove
+        bookCopy.setStatus(BookStatus.CHECKED_OUT);
+
+        //Checked out copies cannot be removed -> Return false as cannot be removed
+        assertFalse(librarySystem.canRemoveBookCopy(bookTitle, bookCopy)); //Will fail as we have opposite conditions in place
+    }
+
+    //RESP_31_test_3() - Copy cannot be removed when title has an active hold queue
+    @Test
+    void RESP_31_test_3() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab book and bookCopy info
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookCopy bookCopy = bookTitle.getCopies().get(0);
+
+        //Have a borrower this time to be in queue
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+
+        //Temporarily make the title unavailable so a hold can be placed by borrower
+        bookCopy.setStatus(BookStatus.CHECKED_OUT);
+        bookTitle.placeHold(borrower);
+
+        //Make the physical copy Available again
+        bookCopy.setStatus(BookStatus.AVAILABLE);
+
+        //Even though the copy is Available,
+        //the active hold queue prevents removal
+        assertFalse(librarySystem.canRemoveBookCopy(bookTitle, bookCopy)); //Will fail as opposite conditions are in place
+    }
+
 
 }

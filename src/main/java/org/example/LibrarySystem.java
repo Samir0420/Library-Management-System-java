@@ -149,6 +149,12 @@ public class LibrarySystem {
         return borrower.getBorrowedBookCount() > 0;
     }
 
+    //Create a function to check if librarian can remove a book
+    public boolean canRemoveBookCopy(BookTitle bookTitle, BookCopy bookCopy) {
+        //Check if book status is available or if holding queue is empty -> If both true -> Can remove. Else cannot remove
+        return bookCopy.getStatus() == BookStatus.CHECKED_OUT || !bookTitle.getBookHoldingQueue().isEmpty(); //Will fail tests as we provided opposite requirements
+    }
+
     public void processReturn(Borrower borrower, BookCopy bookCopy) {
         //Remove the returned book from the borrower's borrowed books
         borrower.getBorrowedBooks().remove(bookCopy);
