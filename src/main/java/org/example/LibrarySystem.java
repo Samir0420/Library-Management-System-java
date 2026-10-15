@@ -369,7 +369,15 @@ public class LibrarySystem {
     //Create a getter that displays a successful message for when a book copy has been removed
     public String getRemovalConfirmation(BookTitle bookTitle, BookCopy bookCopy) {
 
-        return "temp message for removal";
+        //Check whether the selected copy is no longer part of the title
+        boolean copyWasRemoved = !bookTitle.getCopies().contains(bookCopy);
+
+        //Only provide confirmation after a successful removal
+        if (copyWasRemoved) {
+            return "Removal successful";
+        }
+
+        return null;
     }
 
     //Create a getter that will return all the book titles available so librarian can select what to remove
