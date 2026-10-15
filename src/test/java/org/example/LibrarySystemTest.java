@@ -1412,7 +1412,7 @@ public class LibrarySystemTest {
         assertTrue(librarySystem.getBookTitles().contains(newBookTitle));
     }
 
-    //RESP_27_test_2() - New title stores the entered title, author, and copy number
+    //RESP_27_test_2() - New title stores the entered title, author
     @Test
     void RESP_27_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
@@ -1422,7 +1422,21 @@ public class LibrarySystemTest {
         //Confirm the book information icluding title, author and number were stored correctly
         assertEquals("The Hobbit", newBookTitle.getTitle());
         assertEquals("J.R.R. Tolkien", newBookTitle.getAuthor());
-        assertEquals(22, newBookTitle.getCopyNumber());
+    }
+
+    //RESP_27_test_3() - New title contains correct copy number and status is set to AVAILABLE
+    @Test
+    void RESP_27_test_3() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        BookTitle newBookTitle = librarySystem.createNewBookTitle("The Hobbit", "J.R.R. Tolkien", 22);
+        BookCopy bookCopy = newBookTitle.getCopies().get(0);
+
+        //Confirm the entered copy number is stored
+        assertEquals(22, bookCopy.getCopyNumber());
+
+        //New copies must begin as Available
+        assertEquals(BookStatus.AVAILABLE, bookCopy.getStatus());
     }
 
 
