@@ -97,9 +97,10 @@ public class LibrarySystem {
         }
 
     }
+
     //Create a function that will log out the user
     public void logout() {
-
+        currentUser = null;
     }
 
     //This function will allow the passed in book title to be selected by the borrower
