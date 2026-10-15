@@ -6,6 +6,11 @@ import static org.junit.jupiter.api.Assertions.*;
 
 //Create this class to complete all Acceptance Testings for the assignment
 public class LibrarySystemAcceptanceTest {
+
+    //========================================================
+    // Acceptance Test 1
+    //========================================================
+
     @Test
     void A_TEST_01() {
 
@@ -132,6 +137,123 @@ public class LibrarySystemAcceptanceTest {
         assertEquals("Borrowing successful", librarySystem.getBorrowingConfirmation(borrower2, availableCopy));
 
         //Borrower2 logs out
+        librarySystem.logout();
+        assertNull(librarySystem.getCurrentUser());
+    }
+
+
+    //========================================================
+    // Acceptance Test - 2
+    //========================================================
+
+    @Test
+    void A_TEST_02() {
+
+        LibrarySystem librarySystem = new LibrarySystem();
+
+
+        //========================================================
+        // Borrower1 logs in and borrows The Hobbit
+        //========================================================
+
+        //Login with valid borrower credentials
+        librarySystem.login("Samir", "sam.123");
+        assertNotNull(librarySystem.getCurrentUser());
+
+        //Find borrower and The Hobbit book title from library system
+        Borrower borrower1 = (Borrower) librarySystem.getCurrentUser();
+        BookTitle theHobbit = librarySystem.findBookTitle("The Hobbit");
+        assertNotNull(theHobbit);
+
+        //The Hobbit should initially be available for the borrower (No one has checked it out)
+        assertEquals("Available", theHobbit.getAvailabilityForBorrower(borrower1));
+
+        BookCopy hobbitCopy = theHobbit.getAvailableCopy();
+        assertNotNull(hobbitCopy);
+
+        //Borrow1 borrows The Hobbit and updates status to CHECKED_OUT
+        librarySystem.recordBorrowTransaction(borrower1, hobbitCopy);
+        librarySystem.updateBorrowStatusAfterTransaction(borrower1, hobbitCopy);
+
+        //Confirm Borrower1 successfully borrowed it with confirmation message matching
+        assertTrue(borrower1.getBorrowedBooks().contains(hobbitCopy));
+        assertEquals(BookStatus.CHECKED_OUT, hobbitCopy.getStatus());
+        assertEquals("Borrowing successful", librarySystem.getBorrowingConfirmation(borrower1, hobbitCopy));
+
+        //Borrower1 logs out
+        librarySystem.logout();
+        assertNull(librarySystem.getCurrentUser());
+
+        //========================================================
+        // Librarian1 logs in and adds The Great Escape
+        //========================================================
+
+        //Provide valid librarian credentials
+        librarySystem.login("Ruth", "keep!quiet");
+        assertNotNull(librarySystem.getCurrentUser());
+        assertTrue(librarySystem.getCurrentUser() instanceof Librarian);
+
+        //The Great Escape should not already exist
+        assertNull(librarySystem.findBookTitle("The Great Escape"));
+
+        //Add the new title with its first physical copy (Provide title, author and copyNumber)
+        BookTitle greatEscape = librarySystem.createNewBookTitle("The Great Escape", "Paul Brickhill", 21);
+
+        //Confirm the book was added
+        assertNotNull(greatEscape);
+        assertEquals("The Great Escape", greatEscape.getTitle());
+        assertEquals("Paul Brickhill", greatEscape.getAuthor());
+        assertTrue(librarySystem.getBookTitles().contains(greatEscape));
+
+        //Confirm there is only 1 copy for the book
+        assertEquals(1, greatEscape.getCopies().size());
+
+        //Grab the first copy and verify if it is AVAILABLE
+        BookCopy greatEscapeCopy = greatEscape.getCopies().getFirst();
+        assertEquals(BookStatus.AVAILABLE, greatEscapeCopy.getStatus());
+
+        //Get confirmation that the book was added to the library system
+        assertEquals("Book copy added successfully", librarySystem.getAddBookConfirmation(greatEscapeCopy));
+
+        //Librarian logs out
+        librarySystem.logout();
+        assertNull(librarySystem.getCurrentUser());
+
+
+        //========================================================
+        // Borrower1 logs back in and borrows The Great Escape
+        //========================================================
+
+        //Borrower1 logs in again with valid credentials
+        librarySystem.login("Samir", "sam.123");
+        assertNotNull(librarySystem.getCurrentUser());
+        borrower1 = (Borrower) librarySystem.getCurrentUser();
+
+        //The newly added title should still exist in the library
+        BookTitle foundGreatEscape = librarySystem.findBookTitle("The Great Escape");
+        assertNotNull(foundGreatEscape);
+
+        //It should be available to Borrower1
+        assertEquals("Available", foundGreatEscape.getAvailabilityForBorrower(borrower1));
+        BookCopy availableCopy = foundGreatEscape.getAvailableCopy();
+        assertNotNull(availableCopy);
+
+        //Borrower1 borrows The Great Escape. Updates the status of book to CHECKED_OUT
+        librarySystem.recordBorrowTransaction(borrower1, availableCopy);
+        librarySystem.updateBorrowStatusAfterTransaction(borrower1, availableCopy);
+
+        //Check if borrower has book in its borrowed list
+        assertTrue(borrower1.getBorrowedBooks().contains(availableCopy));
+        assertEquals(BookStatus.CHECKED_OUT, availableCopy.getStatus());
+
+        //Get borrowing confirmation
+        assertEquals("Borrowing successful", librarySystem.getBorrowingConfirmation(borrower1, availableCopy));
+
+        //Borrower1 should now have two books:
+        //The Hobbit and The Great Escape
+        assertEquals(2, borrower1.getBorrowedBookCount());
+
+        //Borrower1 logs out
         librarySystem.logout();
         assertNull(librarySystem.getCurrentUser());
     }
