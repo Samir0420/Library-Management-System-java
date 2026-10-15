@@ -1484,5 +1484,36 @@ public class LibrarySystemTest {
         assertFalse(librarySystem.isCopyNumberUnique(1)); //Not unique
     }
 
+    //RESP_29_test_1() - Successful book addition provides confirmation
+    @Test
+    void RESP_29_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab existing title and add a new copy for that book
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookCopy newBookCopy = librarySystem.addCopyToExistingTitle(bookTitle, 22);
+
+        //Store the conformation message once book has been added
+        String confirmation = librarySystem.getAddBookConfirmation(newBookCopy);
+
+        //Make sure the confirmation message matches the successful message
+        assertEquals("Book copy added successfully", confirmation); //Will fail as they do not match
+    }
+
+    //RESP_29_test_2() - No added book means no confirmation
+    @Test
+    void RESP_29_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Nothing to add
+        BookCopy newBookCopy = null;
+
+        //When invalid add to library -> No confirmation should be sent out
+        String confirmation = librarySystem.getAddBookConfirmation(newBookCopy);
+
+        //Check if null
+        assertNull(confirmation); //Will fail as incorrect message sent
+    }
+
 
 }
