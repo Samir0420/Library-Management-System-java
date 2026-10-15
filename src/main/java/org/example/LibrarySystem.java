@@ -325,7 +325,7 @@ public class LibrarySystem {
         }
 
         //Return the borrower at the front of the hold queue
-        return bookTitle.getBookHoldingQueue().get(0);
+        return bookTitle.getBookHoldingQueue().getFirst();
     }
 
     public String getBorrowingConfirmation(Borrower borrower, BookCopy bookCopy) {
@@ -438,7 +438,7 @@ public class LibrarySystem {
             if (!bookTitle.getBookHoldingQueue().isEmpty()) {
 
                 //Check if this borrower is first in the hold queue
-                if (bookTitle.getBookHoldingQueue().get(0) == borrower) {
+                if (bookTitle.getBookHoldingQueue().getFirst() == borrower) {
 
                     //Loop through all copies of this title
                     for (BookCopy bookCopy : bookTitle.getCopies()) {

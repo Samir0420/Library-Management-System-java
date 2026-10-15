@@ -55,7 +55,7 @@ public class LibrarySystemTest {
 
         //Every starting book copy should have status AVAILABLE
         for (BookTitle bookTitle : librarySystem.getBookTitles()) {
-            BookCopy bookCopy = bookTitle.getCopies().get(0);
+            BookCopy bookCopy = bookTitle.getCopies().getFirst();
 
             //Confirm if each book is AVAILABLE
             assertEquals(BookStatus.AVAILABLE, bookCopy.getStatus());
@@ -75,12 +75,12 @@ public class LibrarySystemTest {
         for (int i = 0; i < librarySystem.getBookTitles().size(); i++) {
 
             //Get book copy number of the first book
-            BookCopy currentBookCopy = librarySystem.getBookTitles().get(i).getCopies().get(0);
+            BookCopy currentBookCopy = librarySystem.getBookTitles().get(i).getCopies().getFirst();
 
             for (int j = i + 1; j < librarySystem.getBookTitles().size(); j++) {
 
                 //Loop through each other book other that current book
-                BookCopy otherBookCopy = librarySystem.getBookTitles().get(j).getCopies().get(0);
+                BookCopy otherBookCopy = librarySystem.getBookTitles().get(j).getCopies().getFirst();
 
                 //Compare copyNumbers of the books to make sure unique
                 boolean copyNumbersAreDifferent = currentBookCopy.getCopyNumber() != otherBookCopy.getCopyNumber();
@@ -268,7 +268,7 @@ public class LibrarySystemTest {
 
         //Confirm borrower received correct operations
         assertEquals(3, operations.size());
-        assertEquals("Borrow Book", operations.get(0));
+        assertEquals("Borrow Book", operations.getFirst());
         assertEquals("Return Book", operations.get(1));
         assertEquals("Log Out", operations.get(2));
     }
@@ -285,7 +285,7 @@ public class LibrarySystemTest {
 
         //Confirm librarian received correct operations
         assertEquals(3, operations.size());
-        assertEquals("Add Book", operations.get(0));
+        assertEquals("Add Book", operations.getFirst());
         assertEquals("Remove Book", operations.get(1));
         assertEquals("Log Out", operations.get(2));
     }
@@ -306,8 +306,8 @@ public class LibrarySystemTest {
     void RESP_06_test_1() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //Place borrower first in the hold queue
         bookTitle.getBookHoldingQueue().add(borrower);
@@ -324,10 +324,10 @@ public class LibrarySystemTest {
     void RESP_06_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower firstBorrower = librarySystem.getBorrowers().get(0);
+        Borrower firstBorrower = librarySystem.getBorrowers().getFirst();
         Borrower secondBorrower = librarySystem.getBorrowers().get(1);
 
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //Add two borrowers to the hold queue
         bookTitle.getBookHoldingQueue().add(firstBorrower);
@@ -345,14 +345,14 @@ public class LibrarySystemTest {
     void RESP_06_test_3() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //Place borrower first in the hold queue
         bookTitle.getBookHoldingQueue().add(borrower);
 
         //Make the only copy unavailable
-        bookTitle.getCopies().get(0).setStatus(BookStatus.CHECKED_OUT);
+        bookTitle.getCopies().getFirst().setStatus(BookStatus.CHECKED_OUT);
 
         String notification = librarySystem.getHoldInfo(borrower);
 
@@ -367,7 +367,7 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab the first borrower at index 0
-        Borrower borrower = librarySystem.getBorrowers().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
 
         String notification = librarySystem.getHoldInfo(borrower);
 
@@ -381,7 +381,7 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab the first borrower from the list
-        Borrower borrower = librarySystem.getBorrowers().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
 
         //Get the count of how many books the borrower has checked out
         int borrowedBookCount = borrower.getBorrowedBookCount();
@@ -396,10 +396,10 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab the first borrower
-        Borrower borrower = librarySystem.getBorrowers().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
 
         //Grab the first copy of the book
-        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+        BookCopy bookCopy = librarySystem.getBookTitles().getFirst().getCopies().getFirst();
 
         //The borrower will now borrow the book
         borrower.addBorrowedBook(bookCopy);
@@ -415,13 +415,13 @@ public class LibrarySystemTest {
     void RESP_07_test_3() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
 
         //Grab the first copy of the book
-        BookCopy firstBookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+        BookCopy firstBookCopy = librarySystem.getBookTitles().getFirst().getCopies().getFirst();
 
         //Grab the second copy of the book
-        BookCopy secondBookCopy = librarySystem.getBookTitles().get(1).getCopies().get(0);
+        BookCopy secondBookCopy = librarySystem.getBookTitles().get(1).getCopies().getFirst();
 
         //Add two borrowed books
         borrower.addBorrowedBook(firstBookCopy);
@@ -468,7 +468,7 @@ public class LibrarySystemTest {
     void RESP_08_test_3() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
 
         //Make sure the collection contains the initialized books
         assertEquals(20, librarySystem.getBookTitles().size());
@@ -493,8 +493,8 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab the borrower and book title from array
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //Store the availability of the book for the borrower
         String availability = bookTitle.getAvailabilityForBorrower(borrower);
@@ -509,11 +509,11 @@ public class LibrarySystemTest {
     void RESP_09_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //Make the only copy unavailable
-        bookTitle.getCopies().get(0).setStatus(BookStatus.CHECKED_OUT);
+        bookTitle.getCopies().getFirst().setStatus(BookStatus.CHECKED_OUT);
 
         String availability = bookTitle.getAvailabilityForBorrower(borrower);
 
@@ -526,8 +526,8 @@ public class LibrarySystemTest {
     void RESP_09_test_3() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //Put this borrower first in the hold queue
         bookTitle.getBookHoldingQueue().add(borrower);
@@ -544,10 +544,10 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab two individuals that want to borrow the same book
-        Borrower firstBorrower = librarySystem.getBorrowers().get(0);
+        Borrower firstBorrower = librarySystem.getBorrowers().getFirst();
         Borrower secondBorrower = librarySystem.getBorrowers().get(1);
 
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //Another borrower is first in the queue
         bookTitle.getBookHoldingQueue().add(firstBorrower);
@@ -564,7 +564,7 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Just grab the first book in librarySystem
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //Select the book title
         librarySystem.selectBookTitle(bookTitle);
@@ -580,8 +580,8 @@ public class LibrarySystemTest {
     void RESP_10_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         librarySystem.selectBookTitle(bookTitle);
 
@@ -604,8 +604,8 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Get borrower and bookTitle info
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         librarySystem.selectBookTitle(bookTitle);
 
@@ -624,7 +624,7 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab the first borrower. When initialized their borrowedBooks array will be empty
-        Borrower borrower = librarySystem.getBorrowers().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
 
         //New borrower has 0 borrowed books and should be eligible to borrow
         assertTrue(borrower.canBorrowBook()); //Will pass now as 0 < 3
@@ -635,11 +635,11 @@ public class LibrarySystemTest {
     void RESP_11_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
 
         //Grab two different book copies from collection
-        BookCopy firstBookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
-        BookCopy secondBookCopy = librarySystem.getBookTitles().get(1).getCopies().get(0);
+        BookCopy firstBookCopy = librarySystem.getBookTitles().getFirst().getCopies().getFirst();
+        BookCopy secondBookCopy = librarySystem.getBookTitles().get(1).getCopies().getFirst();
 
         //Give the borrower two books by adding to their array
         borrower.addBorrowedBook(firstBookCopy);
@@ -654,12 +654,12 @@ public class LibrarySystemTest {
     void RESP_11_test_3() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
 
         //This time grab 3 books and add them to borrower list (Should now hit limit)
-        BookCopy firstBookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
-        BookCopy secondBookCopy = librarySystem.getBookTitles().get(1).getCopies().get(0);
-        BookCopy thirdBookCopy = librarySystem.getBookTitles().get(2).getCopies().get(0);
+        BookCopy firstBookCopy = librarySystem.getBookTitles().getFirst().getCopies().getFirst();
+        BookCopy secondBookCopy = librarySystem.getBookTitles().get(1).getCopies().getFirst();
+        BookCopy thirdBookCopy = librarySystem.getBookTitles().get(2).getCopies().getFirst();
 
         //Give the borrower three books
         borrower.addBorrowedBook(firstBookCopy);
@@ -675,10 +675,10 @@ public class LibrarySystemTest {
     void RESP_12_test_1() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //Get the actual copy belonging to this title
-        BookCopy expectedBookCopy = bookTitle.getCopies().get(0);
+        BookCopy expectedBookCopy = bookTitle.getCopies().getFirst();
 
         //Ask the title to select an available copy
         BookCopy selectedBookCopy = bookTitle.getAvailableCopy(); //Will find the first available copy for selected book title
@@ -692,10 +692,10 @@ public class LibrarySystemTest {
     void RESP_12_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //Get the original copy and make it unavailable
-        BookCopy firstBookCopy = bookTitle.getCopies().get(0);
+        BookCopy firstBookCopy = bookTitle.getCopies().getFirst();
         firstBookCopy.setStatus(BookStatus.CHECKED_OUT);
 
         //Create a new bookCopy using class and pass in a copy number
@@ -716,10 +716,10 @@ public class LibrarySystemTest {
     void RESP_12_test_3() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //Make the only copy unavailable
-        bookTitle.getCopies().get(0).setStatus(BookStatus.CHECKED_OUT);
+        bookTitle.getCopies().getFirst().setStatus(BookStatus.CHECKED_OUT);
 
         BookCopy selectedBookCopy = bookTitle.getAvailableCopy();
 
@@ -733,14 +733,14 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Select the first borrower selecting the first book with first copy
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookCopy bookCopy = librarySystem.getBookTitles().getFirst().getCopies().getFirst();
 
         //Pass in the borrower and bookCopy to record a transaction
         librarySystem.recordBorrowTransaction(borrower, bookCopy);
 
         //Get the first transaction recorded
-        BorrowTransaction transaction = librarySystem.getBorrowTransactions().get(0);
+        BorrowTransaction transaction = librarySystem.getBorrowTransactions().getFirst();
 
         //Confirm the transaction records the correct borrower
         assertEquals(borrower, transaction.getBorrower());
@@ -751,14 +751,14 @@ public class LibrarySystemTest {
     void RESP_13_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookCopy bookCopy = librarySystem.getBookTitles().getFirst().getCopies().getFirst();
 
         //Pass in the borrower and bookCopy to record a transaction
         librarySystem.recordBorrowTransaction(borrower, bookCopy);
 
         //Get the first transaction record
-        BorrowTransaction transaction = librarySystem.getBorrowTransactions().get(0);
+        BorrowTransaction transaction = librarySystem.getBorrowTransactions().getFirst();
 
         //Confirm the transaction records the correct book copy
         assertEquals(bookCopy, transaction.getBookCopy());
@@ -769,8 +769,8 @@ public class LibrarySystemTest {
     void RESP_13_test_3() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookCopy bookCopy = librarySystem.getBookTitles().getFirst().getCopies().getFirst();
 
         //Pass in the borrower and bookCopy to record a transaction
         librarySystem.recordBorrowTransaction(borrower, bookCopy);
@@ -784,8 +784,8 @@ public class LibrarySystemTest {
     void RESP_14_test_1() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookCopy bookCopy = librarySystem.getBookTitles().getFirst().getCopies().getFirst();
 
         //Take borrower and bookCopy -> Update the array where each borrower keeps track of all their borrowed books
         librarySystem.updateBorrowStatusAfterTransaction(borrower, bookCopy);
@@ -794,7 +794,7 @@ public class LibrarySystemTest {
         assertEquals(1, borrower.getBorrowedBooks().size());
 
         //Confirm the correct copy was added
-        assertEquals(bookCopy, borrower.getBorrowedBooks().get(0));
+        assertEquals(bookCopy, borrower.getBorrowedBooks().getFirst());
     }
 
     //RESP_14_test_2() - Borrowed copy status changes to CHECKED_OUT
@@ -802,8 +802,8 @@ public class LibrarySystemTest {
     void RESP_14_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookCopy bookCopy = librarySystem.getBookTitles().getFirst().getCopies().getFirst();
 
         //Starting copy should be available
         assertEquals(BookStatus.AVAILABLE, bookCopy.getStatus());
@@ -821,8 +821,8 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab borrowe and book info
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //Add borrower to the hold queue
         bookTitle.getBookHoldingQueue().add(borrower);
@@ -840,11 +840,11 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab two borrowe information (Used to show that second borrower moved up in queue
-        Borrower firstBorrower = librarySystem.getBorrowers().get(0);
+        Borrower firstBorrower = librarySystem.getBorrowers().getFirst();
         Borrower secondBorrower = librarySystem.getBorrowers().get(1);
 
         //Grab book info
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //Add two borrowers to the hold queue
         bookTitle.getBookHoldingQueue().add(firstBorrower);
@@ -857,7 +857,7 @@ public class LibrarySystemTest {
         assertEquals(1, bookTitle.getBookHoldingQueue().size()); //Will pass as first borrower removed
 
         //Confirm the second borrower is now first in the queue
-        assertEquals(secondBorrower, bookTitle.getBookHoldingQueue().get(0));  //Index shifts to the left by 1 as first borrower was removed
+        assertEquals(secondBorrower, bookTitle.getBookHoldingQueue().getFirst());  //Index shifts to the left by 1 as first borrower was removed
     }
 
     //RESP_16_test_1() - Borrower can place hold when no copy is available
@@ -865,11 +865,11 @@ public class LibrarySystemTest {
     void RESP_16_test_1() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //Make the only copy unavailable for test purposes
-        bookTitle.getCopies().get(0).setStatus(BookStatus.CHECKED_OUT);
+        bookTitle.getCopies().getFirst().setStatus(BookStatus.CHECKED_OUT);
 
         //Borrower should be allowed to place a hold when book title is unavailable
         assertTrue(bookTitle.canPlaceHold(borrower));
@@ -880,8 +880,8 @@ public class LibrarySystemTest {
     void RESP_16_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //Starting copy is AVAILABLE -> Should be able to place a hold
         assertFalse(bookTitle.canPlaceHold(borrower));
@@ -892,11 +892,11 @@ public class LibrarySystemTest {
     void RESP_16_test_3() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //Make book title unavailable
-        bookTitle.getCopies().get(0).setStatus(BookStatus.CHECKED_OUT);
+        bookTitle.getCopies().getFirst().setStatus(BookStatus.CHECKED_OUT);
 
         //Add borrower to the holding queue for the book
         bookTitle.getBookHoldingQueue().add(borrower);
@@ -911,9 +911,9 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab borrower information and book title/copy
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
-        BookCopy bookCopy = bookTitle.getCopies().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
+        BookCopy bookCopy = bookTitle.getCopies().getFirst();
 
         //Borrower already has this copy checked out update status
         bookCopy.setStatus(BookStatus.CHECKED_OUT);
@@ -930,18 +930,18 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab borrower
-        Borrower borrower = librarySystem.getBorrowers().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
 
         //Give borrower three different books
-        borrower.addBorrowedBook(librarySystem.getBookTitles().get(0).getCopies().get(0));
-        borrower.addBorrowedBook(librarySystem.getBookTitles().get(1).getCopies().get(0));
-        borrower.addBorrowedBook(librarySystem.getBookTitles().get(2).getCopies().get(0));
+        borrower.addBorrowedBook(librarySystem.getBookTitles().getFirst().getCopies().getFirst());
+        borrower.addBorrowedBook(librarySystem.getBookTitles().get(1).getCopies().getFirst());
+        borrower.addBorrowedBook(librarySystem.getBookTitles().get(2).getCopies().getFirst());
 
         //Use a different book title for the hold
         BookTitle holdTitle = librarySystem.getBookTitles().get(3);
 
         //Make this 4th book unavailable -> Someone has already borrowed it
-        holdTitle.getCopies().get(0).setStatus(BookStatus.CHECKED_OUT);
+        holdTitle.getCopies().getFirst().setStatus(BookStatus.CHECKED_OUT);
 
         //Borrower may still place a hold even though they already have 3 books
         assertTrue(holdTitle.canPlaceHold(borrower));
@@ -952,11 +952,11 @@ public class LibrarySystemTest {
     void RESP_17_test_1() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //Make the title unavailable so a hold is allowed
-        bookTitle.getCopies().get(0).setStatus(BookStatus.CHECKED_OUT);
+        bookTitle.getCopies().getFirst().setStatus(BookStatus.CHECKED_OUT);
 
         //Place the borrower on hold
         bookTitle.placeHold(borrower);
@@ -970,8 +970,8 @@ public class LibrarySystemTest {
     void RESP_17_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //The starting copy is AVAILABLE, so a hold should not be allowed
         bookTitle.placeHold(borrower);
@@ -985,12 +985,12 @@ public class LibrarySystemTest {
     void RESP_18_test_1() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
 
         //Give the borrower three books
-        borrower.addBorrowedBook(librarySystem.getBookTitles().get(0).getCopies().get(0));
-        borrower.addBorrowedBook(librarySystem.getBookTitles().get(1).getCopies().get(0));
-        borrower.addBorrowedBook(librarySystem.getBookTitles().get(2).getCopies().get(0));
+        borrower.addBorrowedBook(librarySystem.getBookTitles().getFirst().getCopies().getFirst());
+        borrower.addBorrowedBook(librarySystem.getBookTitles().get(1).getCopies().getFirst());
+        borrower.addBorrowedBook(librarySystem.getBookTitles().get(2).getCopies().getFirst());
 
         //Borrower has reached the maximum limit -> Should return false
         assertFalse(librarySystem.canBorrowSelectedBook(borrower));
@@ -1001,11 +1001,11 @@ public class LibrarySystemTest {
     void RESP_18_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
 
         //Give the borrower two books
-        borrower.addBorrowedBook(librarySystem.getBookTitles().get(0).getCopies().get(0));
-        borrower.addBorrowedBook(librarySystem.getBookTitles().get(1).getCopies().get(0));
+        borrower.addBorrowedBook(librarySystem.getBookTitles().getFirst().getCopies().getFirst());
+        borrower.addBorrowedBook(librarySystem.getBookTitles().get(1).getCopies().getFirst());
 
         //Borrower is still below the maximum limit -> Should be allowed to borrow the book
         assertTrue(librarySystem.canBorrowSelectedBook(borrower));
@@ -1017,8 +1017,8 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab borrower and book info
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookCopy bookCopy = librarySystem.getBookTitles().getFirst().getCopies().getFirst();
 
         //Complete the borrowing update
         librarySystem.updateBorrowStatusAfterTransaction(borrower, bookCopy);
@@ -1036,8 +1036,8 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab borrower and book info
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookCopy bookCopy = librarySystem.getBookTitles().getFirst().getCopies().getFirst();
 
         //Grab the confirmation message -> Results in error
         String confirmation = librarySystem.getBorrowingConfirmation(borrower, bookCopy);
@@ -1051,7 +1051,7 @@ public class LibrarySystemTest {
     void RESP_20_test_1() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
 
         //Store the list of all borrowed books of the borrower
         ArrayList<BookCopy> borrowedBooks = librarySystem.getBorrowedBooksFor(borrower);
@@ -1065,11 +1065,11 @@ public class LibrarySystemTest {
     void RESP_20_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
 
         //Grab two books
-        BookCopy firstBookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
-        BookCopy secondBookCopy = librarySystem.getBookTitles().get(1).getCopies().get(0);
+        BookCopy firstBookCopy = librarySystem.getBookTitles().getFirst().getCopies().getFirst();
+        BookCopy secondBookCopy = librarySystem.getBookTitles().get(1).getCopies().getFirst();
 
         //Add two books to the borrower's account
         borrower.addBorrowedBook(firstBookCopy);
@@ -1090,8 +1090,8 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab borrower and bookCopy info
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookCopy bookCopy = librarySystem.getBookTitles().getFirst().getCopies().getFirst();
 
         //Set up the book as currently borrowed
         borrower.addBorrowedBook(bookCopy);
@@ -1109,8 +1109,8 @@ public class LibrarySystemTest {
     void RESP_21_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookCopy bookCopy = librarySystem.getBookTitles().getFirst().getCopies().getFirst();
 
         //Set up the book as currently borrowed
         borrower.addBorrowedBook(bookCopy);
@@ -1128,10 +1128,10 @@ public class LibrarySystemTest {
     void RESP_22_test_1() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
-        BookCopy bookCopy = bookTitle.getCopies().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
+        BookCopy bookCopy = bookTitle.getCopies().getFirst();
 
-        Borrower firstBorrower = librarySystem.getBorrowers().get(0);
+        Borrower firstBorrower = librarySystem.getBorrowers().getFirst();
 
         //Book was previously checked out
         bookCopy.setStatus(BookStatus.CHECKED_OUT);
@@ -1154,11 +1154,11 @@ public class LibrarySystemTest {
     void RESP_22_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
-        BookCopy bookCopy = bookTitle.getCopies().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
+        BookCopy bookCopy = bookTitle.getCopies().getFirst();
 
         //Create a scenario with two borrowers waiting
-        Borrower firstBorrower = librarySystem.getBorrowers().get(0);
+        Borrower firstBorrower = librarySystem.getBorrowers().getFirst();
         Borrower secondBorrower = librarySystem.getBorrowers().get(1);
 
         //Make the title unavailable so holds can be placed
@@ -1183,8 +1183,8 @@ public class LibrarySystemTest {
     void RESP_22_test_3() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
-        BookCopy bookCopy = bookTitle.getCopies().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
+        BookCopy bookCopy = bookTitle.getCopies().getFirst();
 
         //Book is available but nobody is waiting on hold
         bookCopy.setStatus(BookStatus.AVAILABLE);
@@ -1201,10 +1201,10 @@ public class LibrarySystemTest {
     void RESP_23_test_1() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
-        BookCopy bookCopy = bookTitle.getCopies().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
+        BookCopy bookCopy = bookTitle.getCopies().getFirst();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
 
         //Make title unavailable so borrower can place a hold
         bookCopy.setStatus(BookStatus.CHECKED_OUT);
@@ -1225,11 +1225,11 @@ public class LibrarySystemTest {
     void RESP_23_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
-        BookCopy bookCopy = bookTitle.getCopies().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
+        BookCopy bookCopy = bookTitle.getCopies().getFirst();
 
         //Test scenario using multiple borrowers waiting
-        Borrower firstBorrower = librarySystem.getBorrowers().get(0);
+        Borrower firstBorrower = librarySystem.getBorrowers().getFirst();
         Borrower secondBorrower = librarySystem.getBorrowers().get(1);
 
         //Make title unavailable so holds can be placed
@@ -1252,7 +1252,7 @@ public class LibrarySystemTest {
         assertEquals(1, notifications.size());
 
         //It must be the first borrower in the hold queue. Validaite if names match
-        assertEquals(firstBorrower, notifications.get(0));
+        assertEquals(firstBorrower, notifications.getFirst());
     }
 
     //RESP_23_test_3() - No hold queue means nobody is recorded
@@ -1260,8 +1260,8 @@ public class LibrarySystemTest {
     void RESP_23_test_3() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
-        BookCopy bookCopy = bookTitle.getCopies().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
+        BookCopy bookCopy = bookTitle.getCopies().getFirst();
 
         //Book is available and nobody is waiting
         bookCopy.setStatus(BookStatus.AVAILABLE);
@@ -1278,7 +1278,7 @@ public class LibrarySystemTest {
     void RESP_24_test_1() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
 
         //Borrower starts with no borrowed books -> No cannot return book -> Return false
         assertFalse(librarySystem.canReturnBook(borrower));
@@ -1290,8 +1290,8 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Get borrower and bookCopy details for the scenario
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookCopy bookCopy = librarySystem.getBookTitles().getFirst().getCopies().getFirst();
 
         //Give the borrower one checked-out book
         borrower.addBorrowedBook(bookCopy);
@@ -1307,8 +1307,8 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Get the borrower and bookCopy info
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookCopy bookCopy = librarySystem.getBookTitles().getFirst().getCopies().getFirst();
 
         //Set up the book as currently borrowed
         borrower.addBorrowedBook(bookCopy);
@@ -1329,8 +1329,8 @@ public class LibrarySystemTest {
     void RESP_25_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookCopy bookCopy = librarySystem.getBookTitles().get(0).getCopies().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookCopy bookCopy = librarySystem.getBookTitles().getFirst().getCopies().getFirst();
 
         //Set up the book as currently borrowed
         borrower.addBorrowedBook(bookCopy);
@@ -1364,7 +1364,7 @@ public class LibrarySystemTest {
     void RESP_26_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        BookTitle expectedBookTitle = librarySystem.getBookTitles().get(0);
+        BookTitle expectedBookTitle = librarySystem.getBookTitles().getFirst();
 
         //Use the title as if it was entered by the librarian
         String title = expectedBookTitle.getTitle();
@@ -1381,9 +1381,9 @@ public class LibrarySystemTest {
     void RESP_26_test_3() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        Borrower borrower = librarySystem.getBorrowers().get(0);
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
-        BookCopy bookCopy = bookTitle.getCopies().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
+        BookCopy bookCopy = bookTitle.getCopies().getFirst();
 
         //Make the book unavailable so a hold can be placed
         bookCopy.setStatus(BookStatus.CHECKED_OUT);
@@ -1430,7 +1430,7 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         BookTitle newBookTitle = librarySystem.createNewBookTitle("The Hobbit", "J.R.R. Tolkien", 22);
-        BookCopy bookCopy = newBookTitle.getCopies().get(0);
+        BookCopy bookCopy = newBookTitle.getCopies().getFirst();
 
         //Confirm the entered copy number is stored
         assertEquals(22, bookCopy.getCopyNumber());
@@ -1444,7 +1444,7 @@ public class LibrarySystemTest {
     void RESP_28_test_1() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //For given title get the number of copies that exist
         int originalCopyCount = bookTitle.getCopies().size();
@@ -1462,7 +1462,7 @@ public class LibrarySystemTest {
     void RESP_28_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         BookCopy newBookCopy = librarySystem.addCopyToExistingTitle(bookTitle, 22);
 
@@ -1490,7 +1490,7 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab existing title and add a new copy for that book
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
         BookCopy newBookCopy = librarySystem.addCopyToExistingTitle(bookTitle, 22);
 
         //Store the conformation message once book has been added
@@ -1538,7 +1538,7 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab the first book for this scenario
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
 
         //Add another physical copy to this existing title
         BookCopy secondCopy = librarySystem.addCopyToExistingTitle(bookTitle, 22);
@@ -1562,8 +1562,8 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab book and bookCopy info
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
-        BookCopy bookCopy = bookTitle.getCopies().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
+        BookCopy bookCopy = bookTitle.getCopies().getFirst();
 
         //Book already starts as Available and there is no hold queue when intiialized -> Check if it can be removed
         assertTrue(librarySystem.canRemoveBookCopy(bookTitle, bookCopy));
@@ -1575,8 +1575,8 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab book and bookCopy info
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
-        BookCopy bookCopy = bookTitle.getCopies().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
+        BookCopy bookCopy = bookTitle.getCopies().getFirst();
 
         //Make the copy checked out -> Should not be allowed to remove
         bookCopy.setStatus(BookStatus.CHECKED_OUT);
@@ -1591,11 +1591,11 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab book and bookCopy info
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
-        BookCopy bookCopy = bookTitle.getCopies().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
+        BookCopy bookCopy = bookTitle.getCopies().getFirst();
 
         //Have a borrower this time to be in queue
-        Borrower borrower = librarySystem.getBorrowers().get(0);
+        Borrower borrower = librarySystem.getBorrowers().getFirst();
 
         //Temporarily make the title unavailable so a hold can be placed by borrower
         bookCopy.setStatus(BookStatus.CHECKED_OUT);
@@ -1615,7 +1615,7 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab a book title
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
         //Add another copy for that bookTitle
         BookCopy secondCopy = librarySystem.addCopyToExistingTitle(bookTitle, 22);
 
@@ -1644,8 +1644,8 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab the book title and the copy associated. Initially should be only 1
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
-        BookCopy onlyCopy = bookTitle.getCopies().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
+        BookCopy onlyCopy = bookTitle.getCopies().getFirst();
 
         //Grab size of title as nothing new was added. Each book title has 1 copy
         int originalTitleCount = librarySystem.getBookTitles().size();
@@ -1669,8 +1669,8 @@ public class LibrarySystemTest {
         LibrarySystem librarySystem = new LibrarySystem();
 
         //Grab book title and book copy info
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
-        BookCopy bookCopy = bookTitle.getCopies().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
+        BookCopy bookCopy = bookTitle.getCopies().getFirst();
 
         //Remove the selected copy
         librarySystem.removeBookCopy(bookTitle, bookCopy);
@@ -1686,8 +1686,8 @@ public class LibrarySystemTest {
     void RESP_33_test_2() {
         LibrarySystem librarySystem = new LibrarySystem();
 
-        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
-        BookCopy bookCopy = bookTitle.getCopies().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().getFirst();
+        BookCopy bookCopy = bookTitle.getCopies().getFirst();
 
         //Get confirmation message -> As we have not called the removeBookCopy function, the confirmation should be null
         String confirmation = librarySystem.getRemovalConfirmation(bookTitle, bookCopy);
