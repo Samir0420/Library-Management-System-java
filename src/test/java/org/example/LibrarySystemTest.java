@@ -1497,7 +1497,7 @@ public class LibrarySystemTest {
         String confirmation = librarySystem.getAddBookConfirmation(newBookCopy);
 
         //Make sure the confirmation message matches the successful message
-        assertEquals("Book copy added successfully", confirmation); //Will fail as they do not match
+        assertEquals("Book copy added successfully", confirmation);
     }
 
     //RESP_29_test_2() - No added book means no confirmation
@@ -1512,7 +1512,7 @@ public class LibrarySystemTest {
         String confirmation = librarySystem.getAddBookConfirmation(newBookCopy);
 
         //Check if null
-        assertNull(confirmation); //Will fail as incorrect message sent
+        assertNull(confirmation);
     }
 
 

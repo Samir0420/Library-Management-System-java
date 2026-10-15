@@ -334,7 +334,13 @@ public class LibrarySystem {
 
     //Create a getter that displays a successful message for when a book copy has been added
     public String getAddBookConfirmation(BookCopy bookCopy) {
-        return "This is a blah blah confirmation for adding book";
+        //If a book copy was successfully created and added
+        if (bookCopy != null) {
+            return "Book copy added successfully";
+        }
+
+        //No book copy was added
+        return null;
     }
 
 
