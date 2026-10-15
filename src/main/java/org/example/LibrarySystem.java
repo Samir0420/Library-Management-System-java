@@ -244,7 +244,18 @@ public class LibrarySystem {
 
     //Create a getter that displays a successful message for when a borrowed book has been returned
     public String getReturnConfirmation(Borrower borrower, BookCopy bookCopy) {
-        return "blah blah book returned";
+        //Check if the borrower no longer has this book
+        boolean borrowerStillHasBook = borrower.getBorrowedBooks().contains(bookCopy);
+
+        //Check if the returned copy is available again
+        boolean bookIsAvailable = bookCopy.getStatus() == BookStatus.AVAILABLE;
+
+        //Return confirmation only if the return was completed
+        if (!borrowerStillHasBook && bookIsAvailable) {
+            return "Return successful";
+        }
+
+        return null;
     }
 
     //Create a getter that will take in a borrower and return the borrowing details
