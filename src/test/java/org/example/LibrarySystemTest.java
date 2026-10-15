@@ -1695,4 +1695,37 @@ public class LibrarySystemTest {
         assertNull(confirmation); //Will fail as temp message being sent out
     }
 
+    //RESP_34_test_1() - Logged-in user is cleared after logout
+    @Test
+    void RESP_34_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Use the login function and pass valid credentials
+        librarySystem.login("Samir", "sam.123");
+
+        //Confirm the borrower was initially logged in first
+        assertNotNull(librarySystem.getCurrentUser());
+
+        //Log out
+        librarySystem.logout();
+
+        //Current user should be cleared. No user for session
+        assertNull(librarySystem.getCurrentUser());
+    }
+
+    //RESP_34_test_2() - System has no authenticated user after logout
+    @Test
+    void RESP_34_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Pass in valid librarian credentials for testing
+        librarySystem.login("Ruth", "keep!quiet");
+
+        //Log out
+        librarySystem.logout();
+
+        //No user should remain authenticated
+        assertFalse(librarySystem.getCurrentUser() != null);
+    }
+
 }
