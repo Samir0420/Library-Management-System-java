@@ -180,6 +180,12 @@ public class LibrarySystem {
         return bookTitle.getBookHoldingQueue().isEmpty();
     }
 
+    //Create a function that will take in title, author, and copy number and create a book title in library system
+    public BookTitle createNewBookTitle(String title, String author, int copyNumber) {
+        //Create a nre book title will given info
+        return new BookTitle("blah title", "blah author", -1); //Create a fake book with fake detail to fail the tests
+    }
+
     //Create a getter to get transactions array for all borrowed books
     public ArrayList<BorrowTransaction> getBorrowTransactions() {
         return borrowTransactions;

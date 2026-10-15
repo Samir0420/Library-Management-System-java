@@ -7,6 +7,7 @@ public class BookTitle {
     //Each book will have following features
     private String title;
     private String author;
+    private int copyNumber;
     private ArrayList <BookCopy> copies;
     private ArrayList<Borrower> bookHoldingQueue;
 
@@ -14,6 +15,7 @@ public class BookTitle {
     public BookTitle(String title, String author, int copyNumber) {
         this.title = title;
         this.author = author;
+        this.copyNumber = copyNumber;
 
         //Create a new array to track all copies of title. Pass copy number. Add copy to the array (Each book starts with 1 copy)
         copies = new ArrayList<BookCopy>();
@@ -77,6 +79,10 @@ public class BookTitle {
     //Create a getter to return the author of the book
     public String getAuthor() {
         return author;
+    }
+
+    public int getCopyNumber() {
+        return copyNumber;
     }
 
     public BookCopy getAvailableCopy() {

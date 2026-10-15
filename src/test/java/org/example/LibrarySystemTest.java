@@ -1395,5 +1395,35 @@ public class LibrarySystemTest {
         assertFalse(librarySystem.canAddCopyToTitle(bookTitle));
     }
 
+    //RESP_27_test_1() - New title is added to the library system
+    @Test
+    void RESP_27_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Get the size of the library -> Used to verify if size has grown
+        int originalSize = librarySystem.getBookTitles().size();
+
+        BookTitle newBookTitle = librarySystem.createNewBookTitle("The Hobbit", "J.R.R. Tolkien", 22);
+
+        //The library should now contain one additional book title
+        assertEquals(originalSize + 1, librarySystem.getBookTitles().size());
+
+        //The new title should be part of the library collection
+        assertTrue(librarySystem.getBookTitles().contains(newBookTitle));
+    }
+
+    //RESP_27_test_2() - New title stores the entered title, author, and copy number
+    @Test
+    void RESP_27_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        BookTitle newBookTitle = librarySystem.createNewBookTitle("The Hobbit", "J.R.R. Tolkien", 22);
+
+        //Confirm the book information icluding title, author and number were stored correctly
+        assertEquals("The Hobbit", newBookTitle.getTitle());
+        assertEquals("J.R.R. Tolkien", newBookTitle.getAuthor());
+        assertEquals(22, newBookTitle.getCopyNumber());
+    }
+
 
 }
