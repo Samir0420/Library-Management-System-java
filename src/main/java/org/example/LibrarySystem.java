@@ -346,8 +346,8 @@ public class LibrarySystem {
     //Create a getter that will return all the book titles available so librarian can select what to remove
     public ArrayList<BookTitle> getBookTitlesForRemoval() {
 
-        //Return the array of all book titles
-        return new ArrayList<BookTitle>(); //Return a blank array to make tests fail
+        //Return the array of all book titles. Already existing
+        return bookTitles;
     }
 
 
