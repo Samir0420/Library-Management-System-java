@@ -52,13 +52,13 @@ public class LibrarySystem {
         bookTitles.add(new BookTitle("Project Hail Mary", "Andy Weir", 7));
         bookTitles.add(new BookTitle("The Seven Year Slip", "Ashley Poston", 8));
         bookTitles.add(new BookTitle("Red Rising (Red Rising Saga, #1", "Pierce Brown", 9));
-        bookTitles.add(new BookTitle("The Love of My Afterlife", "Kristy Greenwood", 10));
+        bookTitles.add(new BookTitle("The Great Gatsby", "F. Scott Fitzgerald", 10));
         bookTitles.add(new BookTitle("Funny Story", "Emily Henry", 11));
         bookTitles.add(new BookTitle("The Silent Patient", "Alex Michaelides", 12));
         bookTitles.add(new BookTitle("Gone Girl", "Gillian Flynn", 13));
         bookTitles.add(new BookTitle("And Then There Were None", "Agatha Christie", 14));
         bookTitles.add(new BookTitle("Recursion", "Blake Crouch", 15));
-        bookTitles.add(new BookTitle("Verity", "Colleen Hoover", 16));
+        bookTitles.add(new BookTitle("The Hobbit", "J. R. R. Tolkien", 16));
         bookTitles.add(new BookTitle("11/22/63", "Stephen King", 17));
         bookTitles.add(new BookTitle("The Unhoneymooners", "Christina Lauren", 18));
         bookTitles.add(new BookTitle("Frankenstein", "Mary Shelly", 19));
