@@ -1343,4 +1343,57 @@ public class LibrarySystemTest {
         assertNull(confirmation); //Will fail as we have a temp message that returns
     }
 
+    //RESP_26_test_1() - Entered book title that does not exist
+    @Test
+    void RESP_26_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Book information entered by librarian
+        String title = "The Hobbit";
+        String author = "J.R.R. Tolkien";
+        int copyNumber = 21;
+
+        BookTitle foundBookTitle = librarySystem.findBookTitle(title); //Will fail as book title does not exist
+
+        //This title is not currently in the library
+        assertNull(foundBookTitle); //Will fail as a temp book info will be returned
+    }
+
+    //RESP_26_test_2() - Entered title is correctly found and exists in DB
+    @Test
+    void RESP_26_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        BookTitle expectedBookTitle = librarySystem.getBookTitles().get(0);
+
+        //Use the title as if it was entered by the librarian
+        String title = expectedBookTitle.getTitle();
+
+        //Use the title to search for the matching bookTitle in librarySystem
+        BookTitle foundBookTitle = librarySystem.findBookTitle(title);
+
+        //The system should find the existing title and should match
+        assertEquals(expectedBookTitle, foundBookTitle);    //Will fail as our method returns temp creds
+    }
+
+    //RESP_26_test_3() - Existing title with active hold queue. So cannot add another cop
+    @Test
+    void RESP_26_test_3() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        Borrower borrower = librarySystem.getBorrowers().get(0);
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookCopy bookCopy = bookTitle.getCopies().get(0);
+
+        //Make the book unavailable so a hold can be placed
+        bookCopy.setStatus(BookStatus.CHECKED_OUT);
+
+        //Add our borrower to the queue
+        bookTitle.placeHold(borrower);
+
+        //Existing title with an active hold queue cannot receive another copy -> Return false
+        assertFalse(librarySystem.canAddCopyToTitle(bookTitle)); //Will fail as we have forced the queue to be empty
+    }
+
+
 }

@@ -157,6 +157,18 @@ public class LibrarySystem {
         bookCopy.setStatus(BookStatus.AVAILABLE);
     }
 
+    //Provide a title and return the book with its title, author and copyNumber
+    public BookTitle findBookTitle(String title) {
+
+        //Return the book information
+        return new BookTitle("Temp title", "Temp author", -1); //Will fail as these are temp values
+    }
+
+    //Create a function that checks if a copy can be added to a bookTitle
+    public boolean canAddCopyToTitle(BookTitle bookTitle) {
+        return !bookTitle.getBookHoldingQueue().isEmpty(); //Made it so queue is not empty -> Fails the tests
+    }
+
     //Create a getter to get transactions array for all borrowed books
     public ArrayList<BorrowTransaction> getBorrowTransactions() {
         return borrowTransactions;
