@@ -366,6 +366,12 @@ public class LibrarySystem {
         return null;
     }
 
+    //Create a getter that displays a successful message for when a book copy has been removed
+    public String getRemovalConfirmation(BookTitle bookTitle, BookCopy bookCopy) {
+
+        return "temp message for removal";
+    }
+
     //Create a getter that will return all the book titles available so librarian can select what to remove
     public ArrayList<BookTitle> getBookTitlesForRemoval() {
 

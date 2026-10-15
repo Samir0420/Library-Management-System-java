@@ -1663,4 +1663,36 @@ public class LibrarySystemTest {
         assertEquals(originalTitleCount - 1, librarySystem.getBookTitles().size());
     }
 
+    //RESP_33_test_1() - Successful removal provides confirmation
+    @Test
+    void RESP_33_test_1() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        //Grab book title and book copy info
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookCopy bookCopy = bookTitle.getCopies().get(0);
+
+        //Remove the selected copy
+        librarySystem.removeBookCopy(bookTitle, bookCopy);
+
+        //Store the confirmation message -> Should be successful
+        String confirmation = librarySystem.getRemovalConfirmation(bookTitle, bookCopy);
+
+        assertEquals("Removal successful", confirmation); //Will fail as temp message in place
+    }
+
+    //RESP_33_test_2() - Removal not successful so means no confirmation
+    @Test
+    void RESP_33_test_2() {
+        LibrarySystem librarySystem = new LibrarySystem();
+
+        BookTitle bookTitle = librarySystem.getBookTitles().get(0);
+        BookCopy bookCopy = bookTitle.getCopies().get(0);
+
+        //Get confirmation message -> As we have not called the removeBookCopy function, the confirmation should be null
+        String confirmation = librarySystem.getRemovalConfirmation(bookTitle, bookCopy);
+
+        assertNull(confirmation); //Will fail as temp message being sent out
+    }
+
 }
