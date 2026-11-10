@@ -11,6 +11,7 @@ import org.example.Librarian;
 import org.example.BookTitle;
 import org.example.BookCopy;
 import org.example.BookStatus;
+import org.example.BorrowTransaction;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -217,6 +218,233 @@ public class LibraryStepDefinitions {
         //This time make sure that no notification was sent out (hence null)
         assertNull(librarySystem.getLastLoginHoldNotification());
     }
+
+    //Given: Given borrower is logged in
+    @Given("{string} is logged in")
+    public void borrowerIsLoggedIn(String username) {
+        //Get borrower details. Attempt to log in
+        Borrower borrower = findBorrower(username);
+        librarySystem.login(borrower.getUsername(), borrower.getPassword());
+
+        //Validate the borrower matches
+        assertSame(borrower, librarySystem.getCurrentUser());
+    }
+
+    //Given: Checking if specific title is available to the borrower
+    @Given("{string} is available to {string}")
+    public void titleIsAvailable(String title, String username) {
+        //Get borrower and bookTitle details
+        Borrower borrower = findBorrower(username);
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+
+        //Make sure the book title exists
+        assertNotNull(bookTitle);
+
+        //Make sure the book title is available
+        assertEquals("Available", bookTitle.getAvailabilityForBorrower(borrower));
+    }
+
+    //When: Check when borrower attempts to borrow the book title
+    //This function will make sure it works for both successful and unsuccessful attempts as future rules will handle rejecting attempts of borrowing book (Reuse cose)
+    @When("{string} borrows {string}")
+    public void borrowerBorrowsTitle(String username, String title) {
+        //Get borrower and bookTitle details. Make sure they exist and match
+        Borrower borrower = findBorrower(username);
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+
+        assertNotNull(bookTitle);
+        assertSame(borrower, librarySystem.getCurrentUser());
+
+        //Follow borrowing process like how it was done in A1
+        if (!bookTitle.getAvailabilityForBorrower(borrower).equals("Available")) {          //If book not available
+            return;
+        }
+
+        if (!librarySystem.canBorrowSelectedBook(borrower)) {                               //If borrower cannot borrow the title
+            return;
+        }
+
+        BookCopy availableCopy = bookTitle.getAvailableCopy();                             //Get an available copy of the book and make sure it is not null
+        if (availableCopy == null) {
+            return;
+        }
+
+        //If the borrowing checks pass then proceed with calling functions that process a successful borrow
+        //Select title -> Record borrow -> Update book status -> Remove borrower from queue (As they now borrow)
+        librarySystem.selectBookTitle(bookTitle);
+        librarySystem.recordBorrowTransaction(borrower, availableCopy);
+        librarySystem.updateBorrowStatusAfterTransaction(borrower, availableCopy);
+        librarySystem.removeBorrowerFromHoldQueue(borrower, bookTitle);
+    }
+
+    //Then: Verify the count of books borrowed by the borrower
+    @Then("{string} should have {int} title borrowed")
+    public void borrowerBorrowedCount(String username, int expectedCount) {
+        //Get borrower and call getter check their borrower book count. Verify with expected value
+        Borrower borrower = findBorrower(username);
+        assertEquals(expectedCount, borrower.getBorrowedBookCount());
+    }
+
+    //Then: Validate of book checked out by the right user
+    @Then("{string} should be checked out by {string}")
+    public void titleShouldBeCheckedOut(String title, String username) {
+        //Get borrower and book title details like before
+        Borrower borrower = findBorrower(username);
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+        assertNotNull(bookTitle);
+
+        //Keep a flag for when correct bookTitle/copy is found
+        boolean found = false;
+
+        //Go through every copy of the given bookTitle
+        for (BookCopy copy : bookTitle.getCopies()) {
+
+            //Check if borrower has the copy and status is checked out
+            if (borrower.getBorrowedBooks().contains(copy) && copy.getStatus() == BookStatus.CHECKED_OUT) {
+                //Update flag
+                found = true;
+                break;
+            }
+        }
+        //Assert and verify if book has been checked out and borrowed by the right user
+        assertTrue(found);
+    }
+
+    //Then: Reuse same function to make sure that the other title previously borrowed is still borrowed
+    @Then("{string} should remain borrowed by {string}")
+    public void titleShouldRemainBorrowed(String title, String username) {
+        //Give the title and username. Check if that title is still borrowed by the user. For This testing we want to make sure the first book is still borrowed
+        titleShouldBeCheckedOut(title, username);
+    }
+
+    //Then: Verify that the borrower has borrowed the book and transaction of this has been recorded
+    @Then("a borrowing transaction should be recorded for {string} and {string}")
+    public void transactionShouldBeRecorded(String username, String title) {
+        //Get borrower and book title details like before
+        Borrower borrower = findBorrower(username);
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+        assertNotNull(bookTitle);
+
+        //Flag to verify is transaction recorded
+        boolean transactionFound = false;
+
+        //Go through all brrowing transactions in the library
+        for (BorrowTransaction transaction : librarySystem.getBorrowTransactions()) {
+            //Check if transaction matches with borrower and the copy for given book title has that specific transaction. Works as A1 has all this info already captured
+            if (transaction.getBorrower() == borrower && bookTitle.getCopies().contains(transaction.getBookCopy())) {
+                //Update flag if recorded
+                transactionFound = true;
+                break;
+            }
+        }
+
+        //Validate
+        assertTrue(transactionFound);
+    }
+
+    //Then: Just like when we verify if book is checked out (R2.1), check if now the book is available
+    @Then("{string} should remain available")
+    public void titleShouldRemainAvailable(String title) {
+        //Get book title details and make sure it exists
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+        assertNotNull(bookTitle);
+
+        //Get an available copy and make sure it is not null
+        BookCopy availableCopy = bookTitle.getAvailableCopy();
+        assertNotNull(availableCopy);
+
+        //Make sure the status Available matches with what the current status is of the copy
+        assertEquals(BookStatus.AVAILABLE, availableCopy.getStatus());
+    }
+
+    @Then("no borrowing transaction should be recorded for {string} and {string}")
+    public void noBorrowingTransactionShouldBeRecorded(String username, String title) {
+
+        //Get borrower and book title details like before and make sure they exist
+        Borrower borrower = findBorrower(username);
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+        assertNotNull(bookTitle);
+
+        //Flag to verify if transaction existed or not (Similar to R2.1 but this time make sure we do not have transaction as limit exceeded. Thats why separate function)
+        boolean transactionFound = false;
+
+        //Go through all borrowing transaction in the library system
+        for (BorrowTransaction transaction : librarySystem.getBorrowTransactions()) {
+
+            //Get borrower and check if the copy contains a transaction (Should not!)
+            if (transaction.getBorrower() == borrower && bookTitle.getCopies().contains(transaction.getBookCopy())) {
+                //if true -> Means error as limit of max 3 exceeded
+                transactionFound = true;
+                break;
+            }
+        }
+        //Check for flag to be false
+        assertFalse(transactionFound);
+    }
+
+    //Then: Make sure that a borrower second in queue does not become ahead of the first person in queue
+    @Then("{string} should remain first in the hold queue for {string}")
+    public void borrowerShouldRemainFirstInHoldQueue(String username, String title) {
+        //Get borrower details and book title details and make sure they exist and are valid like done before
+        Borrower borrower = findBorrower(username);
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+        assertNotNull(bookTitle);
+
+        //Verify there is at least one borrower waiting. Queue should not be empty
+        assertFalse(bookTitle.getBookHoldingQueue().isEmpty());
+
+        //Verify the first borrower is still the expected borrower
+        assertSame(borrower, bookTitle.getBookHoldingQueue().getFirst());
+    }
+
+    //When: Attempt user to place hold
+    @When("{string} places a hold on {string}")
+    public void borrowerPlacesHold(String username, String title) {
+        //Get borrower and book title details like before and make sure they exist
+        Borrower borrower = findBorrower(username);
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+        assertNotNull(bookTitle);
+        assertSame(borrower, librarySystem.getCurrentUser());
+
+        //Use the placeHold function from A1 to attempt a hold on book
+        bookTitle.placeHold(borrower);
+    }
+
+    //Then: Make sure user in queue if Unavailable
+    @Then("{string} should be in the hold queue for {string}")
+    public void borrowerInHoldQueue(String username, String title) {
+        //Get borrower and book title details like before and make sure they exist
+        Borrower borrower = findBorrower(username);
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+        assertNotNull(bookTitle);
+
+        //Check the queue and see if Borrower name present
+        assertTrue(bookTitle.getBookHoldingQueue().contains(borrower));
+    }
+
+    //Then: Opposite of func above. Book available so user not in hold queue
+    @Then("{string} should not be in the hold queue for {string}")
+    public void borrowerNotInHoldQueue(String username, String title) {
+        //Get borrower and book title details like before and make sure they exist
+        Borrower borrower = findBorrower(username);
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+        assertNotNull(bookTitle);
+
+        //Borrower name should not be present in queue
+        assertFalse(bookTitle.getBookHoldingQueue().contains(borrower));
+    }
+
+    //Then: Verify that right amount of borrowers are in queue
+    @Then("{string} should have {int} borrower in its hold queue")
+    public void bookTitleBorrowerCount(String title, int expectedCount) {
+        //Grab book title details and make sure it exists
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+        assertNotNull(bookTitle);
+
+        //Make sure queue count matches with what is expected
+        assertEquals(expectedCount, bookTitle.getBookHoldingQueue().size());
+    }
+
 
 
 
