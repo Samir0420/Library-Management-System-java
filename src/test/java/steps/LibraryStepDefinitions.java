@@ -20,10 +20,20 @@ public class LibraryStepDefinitions {
     //The library System for the current scenario
     private LibrarySystem librarySystem;
 
+    //Add to see if last book return was complete
+    private boolean lastReturnSucceeded;
+
+    //Store the message of the return attempt
+    private String lastReturnMessage;
+
     //Given: Initialize the new library system
     @Given("a new library system")
     public void newLibrarySystem() {
         librarySystem = new LibrarySystem();
+
+        //Initialize as per R3.2
+        lastReturnSucceeded = false;
+        lastReturnMessage = null;
     }
 
     //When: Attempt to log in using the provided credentials
@@ -445,6 +455,107 @@ public class LibraryStepDefinitions {
         assertEquals(expectedCount, bookTitle.getBookHoldingQueue().size());
     }
 
+    //When: Represents the action of a user returning a book
+    //For R3.2 we must modify this function to support the new variables added as it ties into the scenarios of R3.2
+    @When("{string} returns {string}")
+    public void borrowerReturnsTitle(String username, String title) {
+
+        //Reset the result for this return attempt
+        lastReturnSucceeded = false;
+        lastReturnMessage = null;
+
+        //Get borrower and book title details, validate them
+        Borrower borrower = findBorrower(username);
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+        assertNotNull(bookTitle);
+        assertSame(borrower, librarySystem.getCurrentUser());
+
+        //Add this NEW process as part of returning a borrowed book
+        //Store the return message by calling the newly added "getReturnEligibility" function within LibrarySystem
+        lastReturnMessage = librarySystem.getReturnEligibilityMessage(borrower);
+
+        if (lastReturnMessage != null) {
+            return;
+        }
+
+        //Find the physical copy borrowed by this borrower
+        BookCopy borrowedCopy = null;
+
+        //Go through each copy of the given bookTitle
+        for (BookCopy copy : bookTitle.getCopies()) {
+            if (borrower.getBorrowedBooks().contains(copy)) {
+                borrowedCopy = copy;
+                break;
+            }
+        }
+
+        //If null -> Means borrower does not possess a copy
+        if (borrowedCopy == null) {
+            return;
+        }
+
+        //All checks done -> Process the book return
+        librarySystem.processReturn(borrower, borrowedCopy);
+
+        //If queue has more people waiting -> Record notification for the next person in line
+        if (!bookTitle.getBookHoldingQueue().isEmpty()) {
+            librarySystem.recordHoldNotification(bookTitle);
+        }
+
+        //Obtain the actual confirmation from the system
+        lastReturnMessage = librarySystem.getReturnConfirmation(borrower, borrowedCopy);
+
+        //Match that the message is showing return complete
+        lastReturnSucceeded = "Return successful".equals(lastReturnMessage);
+    }
+
+
+    //Then: When no titles borrowed by borrower -> Reject the return process
+    //After modifying the above function from R3.1 we can complete the scenario for R3.2 because we not have a return message to assert against
+    @Then("the return should be rejected because no titles are borrowed")
+    public void returnRejectedBecauseNoTitlesAreBorrowed() {
+        //Verify the return did not succeed
+        assertFalse(lastReturnSucceeded);
+
+        //Verify the actual rejection message
+        assertEquals("You currently have no books to return.", lastReturnMessage);
+    }
+
+    //Then: Book should be available to mentioned user
+    @Then("{string} should be available to {string}")
+    public void titleShouldBeAvailableTo(String title, String username) {
+
+        //Get borrower and bookTitle details. Make sure they are valid
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+        Borrower borrower = findBorrower(username);
+        assertNotNull(bookTitle);
+
+        //Check if book shows Available. Call existing function from A1 to get the status
+        assertEquals("Available", bookTitle.getAvailabilityForBorrower(borrower));
+    }
+
+    //Then: Opposite of the function above where the book is Unavailable to specified borrower
+    @Then("{string} should be unavailable to {string}")
+    public void titleShouldBeUnavailableTo(String title, String username) {
+
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+        Borrower borrower = findBorrower(username);
+
+        assertNotNull(bookTitle);
+
+        //Assert for Unavailable
+        assertEquals("Unavailable", bookTitle.getAvailabilityForBorrower(borrower));
+    }
+
+    //Then: Verify if specified borrower has a notification
+    @Then("{string} should have a recorded hold notification")
+    public void borrowerShouldHaveRecordedHoldNotification(String username) {
+        //Get borrower detail
+        Borrower borrower = findBorrower(username);
+        //Simply call existing function that calls a getter. Looks inside of array for name of Borrower
+        assertTrue(librarySystem.getHoldNotifications().contains(borrower)
+        );
+    }
 
 
 

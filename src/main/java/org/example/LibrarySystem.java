@@ -165,6 +165,20 @@ public class LibrarySystem {
         return borrower.getBorrowedBookCount() > 0;
     }
 
+    //Add this function. This will not change the logic behind borrowing
+    //Previously the message was displayed in Main.java. We want this message to be accessible through a feature file
+    //That is why we create a new function to return this message. Will be used for R3.2 in A2
+    public String getReturnEligibilityMessage(Borrower borrower) {
+
+        //Check whether the borrower has any titles to return
+        if (!canReturnBook(borrower)) {
+            return "You currently have no books to return.";
+        }
+
+        //No eligibility error
+        return null;
+    }
+
     //Create a function to check if librarian can remove a book
     public boolean canRemoveBookCopy(BookTitle bookTitle, BookCopy bookCopy) {
         //The copy must be Available
