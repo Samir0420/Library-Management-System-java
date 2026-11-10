@@ -15,6 +15,8 @@ public class LibrarySystem {
     private ArrayList<BorrowTransaction> borrowTransactions;
     private ArrayList<Borrower> holdNotification;
 
+    private String lastLoginHoldNotification;           //Used by A2 (Fixing some logic for login function so Cucumber can work properly)
+
     public LibrarySystem() {
         //Create new array with all book titles (Initialize 20 unique books at the start)
         bookTitles = new ArrayList<BookTitle>();
@@ -88,12 +90,21 @@ public class LibrarySystem {
 
     //Create a function that will log in the user to new session as currentUser
     public void login(String username, String password) {
+
+        //Reset the notification for each new login attempt (Adding as part of A2) (Allows us to make sure second borrower in queue does not receive a notification
+        lastLoginHoldNotification = null;
+
         //Create a user that will be checked for valid credentials
         User validUser = authenticateUser(username, password);
 
         //If authentication is successful (exists as borrower or librarian), set the user as currentUser
         if(validUser != null) {
             currentUser = validUser;
+
+            //Check if borrower -> If yes -> Store the notification for that borrower during login phase (Required for A2 - R1.3 for UC01_UserLogin)
+            if(validUser instanceof Borrower) {
+                lastLoginHoldNotification = getHoldInfo((Borrower) validUser);
+            }
         }
 
     }
@@ -454,6 +465,11 @@ public class LibrarySystem {
 
         //No held title is currently available for this borrower
         return null;
+    }
+
+    //Create a getter. Cucumber assertions will inspect the notification when this getter is called
+    public String getLastLoginHoldNotification() {
+        return lastLoginHoldNotification;
     }
 
 }
