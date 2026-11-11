@@ -670,4 +670,150 @@ public class LibraryStepDefinitions {
         }
     }
 
+    //Given: Book having a second copy (As we are going to be removing books we will need our initial state to have more than one copy) (By default we only have one copy for each book as per A1)
+    @Given("{string} has an additional copy numbered {int}")
+    public void titleHasAdditionalCopy(String title, int copyNumber) {
+
+        //Grab the book title details like before and make sure it is valid and exists
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+        assertNotNull(bookTitle);
+
+        //Use an existing librarian account to establish the setup. Grab the first one here
+        Librarian librarian = librarySystem.getLibrarians().getFirst();
+
+        librarySystem.login(librarian.getUsername(), librarian.getPassword());
+        assertSame(librarian, librarySystem.getCurrentUser());
+
+        //Use the functions from A1 and call them to create a new copy for book
+        //Validate unique copy -> Validate if copy can be added to booKTitle -> Store this new addedCopy -> Verify added copy exists and it is AVAILABLE when first added
+        assertTrue(librarySystem.isCopyNumberUnique(copyNumber));
+        assertTrue(librarySystem.canAddCopyToTitle(bookTitle));
+        BookCopy addedCopy = librarySystem.addCopyToExistingTitle(bookTitle, copyNumber);
+        assertNotNull(addedCopy);
+        assertEquals(BookStatus.AVAILABLE, addedCopy.getStatus());
+
+        //Log out
+        librarySystem.logout();
+    }
+
+    //When: Given librarian removed the copy of given title (This is most important for this Use Case as it focuses on removing a book)
+    @When("{string} removes copy number {int} of {string}")
+    public void librarianRemovesCopy(String username, int copyNumber, String title) {
+        //Grabt he currentUser -> Validate it is librarian -> Get details
+        User currentUser = librarySystem.getCurrentUser();
+        assertNotNull(currentUser);
+        assertTrue(currentUser instanceof Librarian);
+        assertEquals(username, currentUser.getUsername());
+
+        //Grab the book title details and make sure it exists
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+        assertNotNull(bookTitle);
+
+        BookCopy selectedCopy = null;
+
+        //Go through every copy of given bookTitle -> Find the copy number that needs to be removed and store it
+        for (BookCopy copy : bookTitle.getCopies()) {
+            if (copy.getCopyNumber() == copyNumber) {
+                selectedCopy = copy;
+                break;
+            }
+        }
+
+        //If null -> Means copy does not exist
+        if (selectedCopy == null) {
+            return;
+        }
+
+        //Call existing functions to check if bookCopy can be removed (Follow A1 steps)
+        if (!librarySystem.canRemoveBookCopy(bookTitle, selectedCopy)) {
+            return;
+        }
+
+        //Once verified -> Call func to remove bookCopy
+        librarySystem.removeBookCopy(bookTitle, selectedCopy);
+    }
+
+    //Then: We need to create a function that will satisfy our assertion (Important function as there are situations when books cannot be removed and so the copy should still exist)
+    @Then("copy number {int} of {string} should still exist")
+    public void copyShouldStillExist(int copyNumber, String title) {
+
+        //Get the book details and make sure it is valid and exists
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+        assertNotNull(bookTitle);
+
+        boolean copyFound = false;
+
+        //Go through each copy for a given bookTitle -> If copy is found -> Means it exists for that title
+        for (BookCopy copy : bookTitle.getCopies()) {
+            if (copy.getCopyNumber() == copyNumber) {
+                copyFound = true;
+                break;
+            }
+        }
+
+        //Check if the copy exists by checking for "True"
+        assertTrue(copyFound);
+    }
+
+    //Given: Copy number of given book is verified to see if removed
+    @Given("copy number {int} of {string} has already been removed")
+    public void copyHasAlreadyBeenRemoved(int copyNumber, String title) {
+
+        //Get book title details and make sure it exists
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+        assertNotNull(bookTitle);
+
+        //Get librarian details and make sure the librarian logged in is the same
+        Librarian librarian = librarySystem.getLibrarians().getFirst();
+        librarySystem.login(librarian.getUsername(), librarian.getPassword());
+        assertSame(librarian, librarySystem.getCurrentUser());
+
+        BookCopy selectedCopy = null;
+
+        //Go through each copy of given book title until the copy you are looking for is found
+        for (BookCopy copy : bookTitle.getCopies()) {
+            if (copy.getCopyNumber() == copyNumber) {
+                selectedCopy = copy;
+                break;
+            }
+        }
+
+        assertNotNull(selectedCopy);
+
+        //Follow removal rules -> Check if book copy can be removed
+        assertTrue(librarySystem.canRemoveBookCopy(bookTitle, selectedCopy));
+
+        //Use A1 functions created to remove a book
+        librarySystem.removeBookCopy(bookTitle, selectedCopy);
+
+        //Verify the book copy no longer exists by checking for "False"
+        assertFalse(bookTitle.getCopies().contains(selectedCopy));
+
+        librarySystem.logout();
+    }
+
+    //Then: Verifies the book does not exist in library after having been removed
+    @Then("{string} should no longer exist in the library")
+    public void titleShouldNoLongerExist(String title) {
+        //Call our existing function to search library for book -> Should give null as does not exist
+        assertNull(librarySystem.findBookTitle(title));
+    }
+
+    //Then: Verify the borrower can no longer see teh title
+    @Then("{string} should not appear in the borrower collection")
+    public void titleShouldNotAppearInBorrowerCollection(String title) {
+
+        boolean titleFound = false;
+
+        //Go through each bookTitle and see if it matches with the name passed in
+        for (BookTitle bookTitle : librarySystem.getBookTitles()) {
+            if (bookTitle.getTitle().equals(title)) {
+                titleFound = true;
+                break;
+            }
+        }
+
+        //By checking for "False" means that title was not found
+        assertFalse(titleFound);
+    }
 }
