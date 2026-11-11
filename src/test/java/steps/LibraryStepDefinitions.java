@@ -557,8 +557,117 @@ public class LibraryStepDefinitions {
         );
     }
 
+    //Given: Provide librarian name and verify if logged in
+    @Given("{string} is logged in as a librarian")
+    public void librarianIsLoggedIn(String username) {
 
+        Librarian librarian = null;
 
+        //Go through eaach existing librarian
+        for (Librarian existingLibrarian : librarySystem.getLibrarians()) {
+            //If librarian name passed exists in the system, update librarian variable to username
+            if (existingLibrarian.getUsername().equals(username)) {
+                librarian = existingLibrarian;
+                break;
+            }
+        }
 
+        //Make sure the librarian is not null
+        assertNotNull(librarian);
+
+        //Use librarian credentials and log in. Make sure it is the same librarian
+        librarySystem.login(librarian.getUsername(), librarian.getPassword());
+        assertSame(librarian, librarySystem.getCurrentUser());
+    }
+
+    //When: Verify action of librarian adding a book title with author and copy number
+    @When("{string} adds {string} by {string} with copy number {int}")
+    public void librarianAddsBook(String username, String title, String author, int copyNumber) {
+
+        //Get username, verify exists, check if username is librarian
+        User currentUser = librarySystem.getCurrentUser();
+        assertNotNull(currentUser);
+        assertTrue(currentUser instanceof Librarian);
+        assertEquals(username, currentUser.getUsername());
+
+        //Call existing function to check if copyNumber passed is unique
+        if (!librarySystem.isCopyNumberUnique(copyNumber)) {
+            return;
+        }
+
+        //Determine whether this is a new or existing title
+        BookTitle existingTitle = librarySystem.findBookTitle(title);
+        if (existingTitle == null) {
+            //Create a completely new title passing in the details. Call function from A1
+            librarySystem.createNewBookTitle(title, author, copyNumber);
+        }
+
+        else {
+            //Existing title: only add a copy if the hold queue is empty
+            if (!librarySystem.canAddCopyToTitle(existingTitle)) {
+                return;
+            }
+
+            librarySystem.addCopyToExistingTitle(existingTitle, copyNumber);
+        }
+    }
+
+    //Then: Verify that the book is in the library
+    @Then("{string} should exist in the library")
+    public void titleShouldExist(String title) {
+        //Call existing function and make sure it is not null
+        assertNotNull(librarySystem.findBookTitle(title));
+    }
+
+    //Then: Verify the number of copies for given book title
+    @Then("{string} should have {int} physical copy/copies")
+    public void titleShouldHaveCopies(String title, int expectedCount) {
+
+        //Get bookTitle details and make sure it exists
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+        assertNotNull(bookTitle);
+        //Verify the size of array for the copies of a given book title to the expected out
+        assertEquals(expectedCount, bookTitle.getCopies().size());
+    }
+
+    //Then: Verify the newly added copy number for given book title. As it has just been added, it should be Available
+    @Then("copy number {int} of {string} should be available")
+    public void specificCopyShouldBeAvailable(int copyNumber, String title) {
+        //Get bookTitle details and make sure it exists
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+        assertNotNull(bookTitle);
+
+        BookCopy matchingCopy = null;
+
+        //Go through each copy of a given title
+        for (BookCopy copy : bookTitle.getCopies()) {
+            //If copy number matches with passed in copyNumber
+            if (copy.getCopyNumber() == copyNumber) {
+                //Update the matchingCopy variable
+                matchingCopy = copy;
+                break;
+            }
+        }
+
+        //make sure the copy is not null and the status is Available
+        assertNotNull(matchingCopy);
+        assertEquals(BookStatus.AVAILABLE, matchingCopy.getStatus());
+    }
+
+    //Then: Similar to the function available but this time we should not add the book under certain circumstances
+    @Then("copy number {int} of {string} should not exist")
+    public void copyShouldNotExist(int copyNumber, String title) {
+
+        //Get the bookTitle details and make sure it exists
+        BookTitle bookTitle = librarySystem.findBookTitle(title);
+        assertNotNull(bookTitle);
+
+        //Go through every copy of the bookTitle
+        for (BookCopy copy : bookTitle.getCopies()) {
+
+            //Fail if the rejected copy number was added. If equals means copyNumber was added (Not what we want)
+            assertNotEquals(copyNumber, copy.getCopyNumber());
+        }
+    }
 
 }
