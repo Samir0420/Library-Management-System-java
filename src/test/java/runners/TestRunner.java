@@ -14,7 +14,7 @@ import static io.cucumber.junit.platform.engine.Constants.PLUGIN_PROPERTY_NAME;
 @SelectPackages("features")
 @ConfigurationParameter(
         key = PLUGIN_PROPERTY_NAME,
-        value = "pretty"
+        value = "pretty, html:target/cucumber-reports.html"
 )
 @ConfigurationParameter(
         key = GLUE_PROPERTY_NAME,
